@@ -19,7 +19,9 @@ if [ ! -e "$SITE/algoritha-deploy/local.php" ] && [ ! -L "$SITE/algoritha-deploy
 fi
 ```
 
-Edit the private `algoritha-deploy/local.php`. Set `APP_URL` to the staging HTTPS address and enter `DB_PASS`. The example already sets `SITE_INDEXABLE` to `false`.
+Set `APP_URL` to the staging HTTPS address in the private `algoritha-deploy/local.php`. The example sets `SITE_INDEXABLE` to `false`.
+
+Keep the enquiry database settings in `algoritha-deploy/database.local.php`, beside `local.php` and outside `public_html`. The same file is used by every enquiry form and the deployment check. In a local checkout, its path is `config/database.local.php`. Git ignores that file. Existing installations may continue to use the database settings in their private `local.php`.
 
 For the Algoritha database shown in hPanel, use the following values when PHP runs on the same Hostinger plan.
 

@@ -26,20 +26,40 @@ if (!is_array($urlParts)
 $hostinger = $production && strcasecmp($urlParts['host'], 'algoritha.in') === 0
     ? require __DIR__ . '/production.example.php'
     : [];
-$databaseSetting = static function (string $key, string $fallback) use ($value, $hostinger): string {
-    $default = $hostinger[$key] ?? $fallback;
-    $configured = (string) $value($key, $default);
-    if (isset($hostinger[$key]) && (trim($configured) === '' || str_starts_with($configured, 'YOUR_DATABASE_'))) {
+
+$documentRoot = $hostinger !== [] ? realpath($_SERVER['DOCUMENT_ROOT'] ?? '') : false;
+$hostConfigDir = $documentRoot !== false && basename($documentRoot) === 'public_html'
+    ? dirname($documentRoot) . '/algoritha-deploy'
+    : null;
+$localConfigDir = dirname(realpath($localFile) ?: $localFile);
+$privateDatabase = [];
+foreach ([$hostConfigDir, $localConfigDir, __DIR__] as $directory) {
+    if ($directory !== null && is_file($directory . '/database.local.php')) {
+        $privateDatabase = require $directory . '/database.local.php';
+        break;
+    }
+}
+
+$databaseSetting = static function (string $key, mixed $fallback) use ($privateDatabase, $value, $hostinger): mixed {
+    if (isset($privateDatabase[$key])) {
+        return $privateDatabase[$key];
+    }
+    $default = $key !== 'DB_PASS' ? ($hostinger[$key] ?? $fallback) : $fallback;
+    $configured = $value($key, $default);
+    if ($key !== 'DB_PASS' && isset($hostinger[$key]) && is_string($configured)
+        && (trim($configured) === '' || str_starts_with($configured, 'YOUR_DATABASE_'))
+    ) {
         return $default;
     }
     return $configured;
 };
 
-$databasePassword = (string) $value('DB_PASS', '');
-if ($hostinger !== [] && ($databasePassword === '' || str_starts_with($databasePassword, 'YOUR_DATABASE_'))) {
-    $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
-    if (basename($documentRoot) === 'public_html') {
-        $privateFile = dirname($documentRoot) . '/algoritha-deploy/local.php';
+$databasePassword = (string) $databaseSetting('DB_PASS', '');
+if ($hostinger !== [] && !isset($privateDatabase['DB_PASS'])
+    && ($databasePassword === '' || str_starts_with($databasePassword, 'YOUR_DATABASE_'))
+) {
+    if ($hostConfigDir !== null) {
+        $privateFile = $hostConfigDir . '/local.php';
         if (is_file($privateFile) && realpath($privateFile) !== realpath($localFile)) {
             $databasePassword = (string) ((require $privateFile)['DB_PASS'] ?? $databasePassword);
         }
@@ -60,12 +80,12 @@ return [
     'phone' => '+91 96961 00100',
     'phone_link' => '+919696100100',
     'database' => [
-        'host' => $databaseSetting('DB_HOST', '127.0.0.1'),
-        'port' => (int) $value('DB_PORT', 3306),
-        'name' => $databaseSetting('DB_NAME', 'algoritha'),
-        'user' => $databaseSetting('DB_USER', 'algoritha'),
+        'host' => (string) $databaseSetting('DB_HOST', '127.0.0.1'),
+        'port' => (int) $databaseSetting('DB_PORT', 3306),
+        'name' => (string) $databaseSetting('DB_NAME', 'algoritha'),
+        'user' => (string) $databaseSetting('DB_USER', 'algoritha'),
         'password' => $databasePassword,
-        'enquiries_table' => (string) $value('DB_ENQUIRIES_TABLE', 'enquiries'),
-        'ssl_ca' => (string) $value('DB_SSL_CA', ''),
+        'enquiries_table' => (string) $databaseSetting('DB_ENQUIRIES_TABLE', 'enquiries'),
+        'ssl_ca' => (string) $databaseSetting('DB_SSL_CA', ''),
     ],
 ];
