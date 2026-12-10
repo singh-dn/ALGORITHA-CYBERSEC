@@ -32,9 +32,14 @@ if ($hostinger !== [] && preg_match('~^(/.+?)/public_html(?:/|$)~', $_SERVER['DO
     $hostConfigDir = $hostRoot[1] . '/algoritha-deploy';
 }
 $localConfigDir = dirname(realpath($localFile) ?: $localFile);
+$hostSiteDir = $hostConfigDir !== null ? dirname($hostConfigDir) : null;
+if ($hostinger !== [] && $hostSiteDir === null && basename($localConfigDir) === 'algoritha-deploy') {
+    $hostSiteDir = dirname($localConfigDir);
+}
+$publicConfigDir = $hostSiteDir === null ? null : $hostSiteDir . '/public_html/config';
 $privateDatabase = [];
-$passwordState = $hostConfigDir === null ? 'PATH' : 'FILE';
-foreach ([$hostConfigDir, $localConfigDir, __DIR__] as $directory) {
+$passwordState = $hostSiteDir === null ? 'PATH' : 'FILE';
+foreach ([$publicConfigDir, $hostConfigDir, $localConfigDir, __DIR__] as $directory) {
     if ($directory === null || !is_file($directory . '/database.local.php')) {
         continue;
     }

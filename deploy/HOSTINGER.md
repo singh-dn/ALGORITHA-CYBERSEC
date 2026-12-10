@@ -23,6 +23,8 @@ Set `APP_URL` to the staging HTTPS address in the private `algoritha-deploy/loca
 
 Keep the enquiry database settings in `algoritha-deploy/database.local.php`, beside `local.php` and outside `public_html`. The same file is used by every enquiry form and the deployment check. In a local checkout, its path is `config/database.local.php`. Git ignores that file. Existing installations may continue to use the database settings in their private `local.php`.
 
+For the live Algoritha site, the protected `public_html/config/database.local.php` also works. Before uploading the file there, verify that `https://algoritha.in/config/database.local.php` returns HTTP 403. The app checks that location first.
+
 For the Algoritha database shown in hPanel, use the following values when PHP runs on the same Hostinger plan.
 
 | Setting | Value |

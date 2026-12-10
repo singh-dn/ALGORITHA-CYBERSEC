@@ -3,6 +3,7 @@ DirectoryIndex index.php
 
 RewriteEngine On
 RewriteRule "(^|/)\\." "-" [F]
+RewriteRule "^config(?:/|$)" "-" [F,NC]
 RewriteRule "^router\\.php$" "-" [R=404,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule "^" "index.php" [L]
