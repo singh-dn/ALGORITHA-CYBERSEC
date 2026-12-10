@@ -8,6 +8,7 @@ return [
     'APP_URL' => 'https://algoritha.in',
     'APP_ENV' => 'production',
     'SITE_INDEXABLE' => false,
+    // Hostinger lists srv1830.hstgr.io for remote access. Use localhost on the same hosting plan.
     'DB_HOST' => 'localhost',
     'DB_PORT' => 3306,
     'DB_NAME' => 'u545411682_algoritha',

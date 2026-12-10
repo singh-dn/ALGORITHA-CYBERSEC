@@ -19,7 +19,22 @@ if [ ! -e "$SITE/algoritha-deploy/local.php" ] && [ ! -L "$SITE/algoritha-deploy
 fi
 ```
 
-Edit the private `algoritha-deploy/local.php`. Set `APP_URL` to the staging HTTPS address and enter `DB_PASS`. The example already sets `SITE_INDEXABLE` to `false`. Verify that PHP 8.4 and `pdo_mysql` are available.
+Edit the private `algoritha-deploy/local.php`. Set `APP_URL` to the staging HTTPS address and enter `DB_PASS`. The example already sets `SITE_INDEXABLE` to `false`.
+
+For the Algoritha database shown in hPanel, use the following values when PHP runs on the same Hostinger plan.
+
+| Setting | Value |
+| --- | --- |
+| `DB_HOST` | `localhost` |
+| `DB_PORT` | `3306` |
+| `DB_NAME` | `u545411682_algoritha` |
+| `DB_USER` | `u545411682_algoritha_user` |
+| `DB_ENQUIRIES_TABLE` | `enquiries` |
+| `DB_PASS` | Current MySQL password, set in the private file |
+
+The hPanel Connection card lists `srv1830.hstgr.io` for remote clients and shows the database user's access level. Hostinger directs PHP sites on the same hosting plan to connect through `localhost`. [Hostinger connection guide](https://www.hostinger.com/support/1583552-how-to-find-your-mysql-database-details-in-hostinger/)
+
+Verify that PHP 8.4 and `pdo_mysql` are available.
 
 ```sh
 /opt/alt/php84/usr/bin/php -v
