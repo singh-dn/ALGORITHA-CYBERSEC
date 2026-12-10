@@ -35,6 +35,20 @@ $databaseSetting = static function (string $key, string $fallback) use ($value, 
     return $configured;
 };
 
+$databasePassword = (string) $value('DB_PASS', '');
+if ($hostinger !== [] && ($databasePassword === '' || str_starts_with($databasePassword, 'YOUR_DATABASE_'))) {
+    $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
+    if (basename($documentRoot) === 'public_html') {
+        $privateFile = dirname($documentRoot) . '/algoritha-deploy/local.php';
+        if (is_file($privateFile) && realpath($privateFile) !== realpath($localFile)) {
+            $databasePassword = (string) ((require $privateFile)['DB_PASS'] ?? $databasePassword);
+        }
+    }
+    if ($databasePassword === '' || str_starts_with($databasePassword, 'YOUR_DATABASE_')) {
+        $databasePassword = (string) ($local['DB_PASS'] ?? $databasePassword);
+    }
+}
+
 return [
     'url' => $url,
     'secure' => $urlParts['scheme'] === 'https',
@@ -50,7 +64,7 @@ return [
         'port' => (int) $value('DB_PORT', 3306),
         'name' => $databaseSetting('DB_NAME', 'algoritha'),
         'user' => $databaseSetting('DB_USER', 'algoritha'),
-        'password' => (string) $value('DB_PASS', ''),
+        'password' => $databasePassword,
         'enquiries_table' => (string) $value('DB_ENQUIRIES_TABLE', 'enquiries'),
         'ssl_ca' => (string) $value('DB_SSL_CA', ''),
     ],
