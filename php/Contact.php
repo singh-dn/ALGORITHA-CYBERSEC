@@ -83,7 +83,7 @@ function contactPage(string $method, array $config, array $services, string $pat
                         header('Location: ' . $formAction, true, 303);
                         exit;
                     } catch (PDOException | InvalidArgumentException $error) {
-                        $reference = bin2hex(random_bytes(6));
+                        $reference = enquiryErrorCategory($error) . '-' . bin2hex(random_bytes(6));
                         $details = $error instanceof PDOException ? databaseFailureDetails($error) : $error->getMessage();
                         error_log("Enquiry storage failed. Reference {$reference}. {$details}");
                         http_response_code(503);

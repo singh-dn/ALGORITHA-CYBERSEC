@@ -77,3 +77,26 @@ function databaseFailureDetails(PDOException $error): string
     }
     return $details;
 }
+
+function enquiryErrorCategory(PDOException | InvalidArgumentException $error): string
+{
+    if ($error instanceof InvalidArgumentException) {
+        return match ($error->getMessage()) {
+            'Set DB_NAME in the private database configuration.' => 'E01',
+            'Set DB_USER in the private database configuration.' => 'E02',
+            'Set DB_PASS in the private database configuration.' => 'E03',
+            'Enable pdo_mysql in the PHP runtime.' => 'E04',
+            default => 'E05',
+        };
+    }
+
+    return match ((int) ($error->errorInfo[1] ?? 0)) {
+        1045, 1698 => 'E11',
+        1044, 1142, 1143 => 'E12',
+        1049, 1146 => 'E13',
+        1048, 1054, 1265, 1364, 1406, 3819, 4025 => 'E14',
+        2002, 2003, 2005 => 'E15',
+        2026 => 'E16',
+        default => 'E19',
+    };
+}
