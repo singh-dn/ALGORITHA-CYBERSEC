@@ -23,6 +23,18 @@ if (!is_array($urlParts)
     throw new RuntimeException('APP_URL must be a valid site origin. Production requires HTTPS.');
 }
 
+$hostinger = $production && strcasecmp($urlParts['host'], 'algoritha.in') === 0
+    ? require __DIR__ . '/production.example.php'
+    : [];
+$databaseSetting = static function (string $key, string $fallback) use ($value, $hostinger): string {
+    $default = $hostinger[$key] ?? $fallback;
+    $configured = (string) $value($key, $default);
+    if (isset($hostinger[$key]) && (trim($configured) === '' || str_starts_with($configured, 'YOUR_DATABASE_'))) {
+        return $default;
+    }
+    return $configured;
+};
+
 return [
     'url' => $url,
     'secure' => $urlParts['scheme'] === 'https',
@@ -34,10 +46,10 @@ return [
     'phone' => '+91 96961 00100',
     'phone_link' => '+919696100100',
     'database' => [
-        'host' => (string) $value('DB_HOST', '127.0.0.1'),
+        'host' => $databaseSetting('DB_HOST', '127.0.0.1'),
         'port' => (int) $value('DB_PORT', 3306),
-        'name' => (string) $value('DB_NAME', 'algoritha'),
-        'user' => (string) $value('DB_USER', 'algoritha'),
+        'name' => $databaseSetting('DB_NAME', 'algoritha'),
+        'user' => $databaseSetting('DB_USER', 'algoritha'),
         'password' => (string) $value('DB_PASS', ''),
         'enquiries_table' => (string) $value('DB_ENQUIRIES_TABLE', 'enquiries'),
         'ssl_ca' => (string) $value('DB_SSL_CA', ''),
