@@ -27,17 +27,37 @@ $hostinger = $production && strcasecmp($urlParts['host'], 'algoritha.in') === 0
     ? require __DIR__ . '/production.example.php'
     : [];
 
-$documentRoot = $hostinger !== [] ? realpath($_SERVER['DOCUMENT_ROOT'] ?? '') : false;
-$hostConfigDir = $documentRoot !== false && basename($documentRoot) === 'public_html'
-    ? dirname($documentRoot) . '/algoritha-deploy'
-    : null;
+$hostConfigDir = null;
+if ($hostinger !== [] && preg_match('~^(/.+?)/public_html(?:/|$)~', $_SERVER['DOCUMENT_ROOT'] ?? '', $hostRoot) === 1) {
+    $hostConfigDir = $hostRoot[1] . '/algoritha-deploy';
+}
 $localConfigDir = dirname(realpath($localFile) ?: $localFile);
 $privateDatabase = [];
+$passwordState = $hostConfigDir === null ? 'PATH' : 'FILE';
 foreach ([$hostConfigDir, $localConfigDir, __DIR__] as $directory) {
-    if ($directory !== null && is_file($directory . '/database.local.php')) {
-        $privateDatabase = require $directory . '/database.local.php';
-        break;
+    if ($directory === null || !is_file($directory . '/database.local.php')) {
+        continue;
     }
+    $databaseFile = $directory . '/database.local.php';
+    if (!is_readable($databaseFile)) {
+        $passwordState = 'PERMISSIONS';
+        continue;
+    }
+    ob_start();
+    try {
+        $loaded = require $databaseFile;
+    } catch (ParseError) {
+        $loaded = null;
+    } finally {
+        ob_end_clean();
+    }
+    if (!is_array($loaded)) {
+        $passwordState = 'FORMAT';
+        continue;
+    }
+    $privateDatabase = $loaded;
+    $passwordState = 'VALUE';
+    break;
 }
 
 $databaseSetting = static function (string $key, mixed $fallback) use ($privateDatabase, $value, $hostinger): mixed {
@@ -85,6 +105,7 @@ return [
         'name' => (string) $databaseSetting('DB_NAME', 'algoritha'),
         'user' => (string) $databaseSetting('DB_USER', 'algoritha'),
         'password' => $databasePassword,
+        'password_state' => $passwordState,
         'enquiries_table' => (string) $databaseSetting('DB_ENQUIRIES_TABLE', 'enquiries'),
         'ssl_ca' => (string) $databaseSetting('DB_SSL_CA', ''),
     ],

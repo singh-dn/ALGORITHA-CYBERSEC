@@ -89,7 +89,11 @@ function handleEnquiry(string $method, array $config, array $services, array $pa
                         $_SESSION['enquiry_receipts'][$path] = $token;
                         $success = true;
                     } catch (PDOException | InvalidArgumentException $error) {
-                        $reference = enquiryErrorCategory($error) . '-' . bin2hex(random_bytes(6));
+                        $category = enquiryErrorCategory($error);
+                        if ($category === 'E03') {
+                            $category .= '-' . $config['database']['password_state'];
+                        }
+                        $reference = $category . '-' . bin2hex(random_bytes(6));
                         $details = $error instanceof PDOException ? databaseFailureDetails($error) : $error->getMessage();
                         error_log("Enquiry storage failed. Reference {$reference}. {$details}");
                         $status = 503;
