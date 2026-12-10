@@ -40,7 +40,9 @@ Use an empty staging `public_html`; move the temporary welcome page out first if
 bash "$REPO/deploy/hostinger-publish.sh" "$SITE"
 ```
 
-The publisher runs database preflight, publishes compiled public assets and activates the PHP release. It refuses a WordPress document root or a foreign index file. Visit the staging URL, inspect CSS and images, and submit test enquiries from the homepage, Contact and a service page. Check the rows in the staging database. The default CLI path can be overridden by setting `PHP_BIN` to a verified PHP 8.4+ executable.
+The publisher checks the database connection, table columns and ability to prepare the enquiry insert before activating the release. Preparing the insert checks permissions without creating a row. The publisher refuses a WordPress document root or a foreign index file. Visit the staging URL, inspect CSS and images, and submit test enquiries from the homepage, Contact and a service page. Check the rows in the staging database. The default CLI path can be overridden by setting `PHP_BIN` to a verified PHP 8.4+ executable.
+
+If a form shows an error reference, search for that reference in the hosting account’s PHP error log. Hostinger stores it under `.logs/error_log_` followed by the domain name. Enable `logErrors` under **PHP Configuration → PHP options** if needed. The matching entry shows a configuration hint and any available database error codes. Keep the database password in the server-side config.
 
 ## Automatic deployment
 

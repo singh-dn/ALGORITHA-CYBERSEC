@@ -72,6 +72,9 @@ function contactPage(string $method, array $config, array $services, string $pat
                 } else {
                     try {
                         if (($_POST['company_website'] ?? '') === '') {
+                            if ($config['production']) {
+                                requireProductionDatabaseCredentials($config['database']);
+                            }
                             saveEnquiry($config['database'], $fields, hash('sha256', $token), $path);
                         }
                         unset($_SESSION['contact_tokens'][$path]);
@@ -80,9 +83,11 @@ function contactPage(string $method, array $config, array $services, string $pat
                         header('Location: ' . $formAction, true, 303);
                         exit;
                     } catch (PDOException | InvalidArgumentException $error) {
-                        error_log('Enquiry storage failed. ' . $error::class . ' code ' . $error->getCode());
+                        $reference = bin2hex(random_bytes(6));
+                        $details = $error instanceof PDOException ? databaseFailureDetails($error) : $error->getMessage();
+                        error_log("Enquiry storage failed. Reference {$reference}. {$details}");
                         http_response_code(503);
-                        $errors['form'] = 'We could not save your enquiry. Please try again or contact us by email.';
+                        $errors['form'] = "We could not save your enquiry. Please try again or contact us by email. Reference {$reference}.";
                     }
                 }
             }
@@ -132,10 +137,7 @@ function saveEnquiry(array $settings, array $fields, string $key, string $source
 {
     $table = enquiryTableName($settings);
     $pdo = database($settings);
-    $query = $pdo->prepare(
-        "INSERT INTO `{$table}` (submission_key, name, email, organisation, service, message, security_domain, source_path)
-         VALUES (:submission_key, :name, :email, :organisation, :service, :message, :domain, :source_path)"
-    );
+    $query = prepareEnquiryInsert($pdo, $table);
     $fields['domain'] = $fields['domain'] === '' ? null : $fields['domain'];
     try {
         $query->execute(['submission_key' => $key, 'source_path' => $sourcePath] + $fields);
