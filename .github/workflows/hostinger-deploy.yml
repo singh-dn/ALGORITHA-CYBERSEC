@@ -1,0 +1,36 @@
+name: Deploy Algoritha to Hostinger
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: algoritha-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Deploy over verified SSH
+        shell: bash
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_TARGET: ${{ secrets.HOSTINGER_SSH_TARGET }}
+          SSH_FINGERPRINT: ${{ secrets.HOSTINGER_HOST_FINGERPRINT }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SSH_KEY" || -z "$SSH_TARGET" || -z "$SSH_FINGERPRINT" ]]; then
+            echo "::error::Configure HOSTINGER_SSH_KEY, HOSTINGER_SSH_TARGET and HOSTINGER_HOST_FINGERPRINT."
+            exit 1
+          fi
+          [[ "$SSH_TARGET" =~ ^[a-zA-Z0-9_-]+@[a-zA-Z0-9.-]+$ ]] || exit 1
+          host=${SSH_TARGET#*@}
+          umask 077
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$scratch/key"
+          ssh-keyscan -T 10 -p 65002 -t ed25519 "$host" > "$scratch/known_hosts" 2>/dev/null
+          actual=$(ssh-keygen -E sha256 -lf "$scratch/known_hosts" | awk '{print $2}')
+          [[ "$actual" == "$SSH_FINGERPRINT" ]] || { echo "::error::Hostinger SSH fingerprint mismatch."; exit 1; }
+          ssh -T -p 65002 -i "$scratch/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$scratch/known_hosts" -o ConnectTimeout=15 "$SSH_TARGET" deploy
