@@ -56,7 +56,6 @@ $useBlueFooter = $home || $contact || $about || $servicePage || $servicesDirecto
     <?php endif; ?>
     <?php if ($home): ?>
         <script type="module" src="<?= e(asset('home-hero.js')) ?>"></script>
-        <script type="module" src="<?= e(asset('home-sections/cyber-enquiry/enquiry.js')) ?>"></script>
         <script type="module" src="<?= e(asset('home-sections/domains/domains.js')) ?>"></script>
         <script type="module" src="<?= e(asset('home-sections/intro/ribbons.js')) ?>"></script>
         <script type="module" src="<?= e(asset('home-sections/services/carousel.js')) ?>"></script>
@@ -75,8 +74,8 @@ $useBlueFooter = $home || $contact || $about || $servicePage || $servicesDirecto
     <?php endif; ?>
     <link rel="stylesheet" href="<?= e(asset('page-footer.css')) ?>">
     <script type="module" src="<?= e(asset('footer-matrix.js')) ?>"></script>
-    <?php if (($contact || $servicePage) && ($preview ?? false)): ?>
-        <script type="module" src="<?= e(asset('contact-preview.js')) ?>"></script>
+    <?php if ($home || $contact || $servicePage): ?>
+        <script type="module" src="<?= e(asset(($preview ?? false) ? 'contact-preview.js' : 'enquiry.js')) ?>"></script>
     <?php endif; ?>
 </head>
 <body<?= $contact ? ' class="contact-page"' : '' ?><?php if ($serviceTheme !== null): ?> data-service="<?= e($serviceTheme) ?>"<?php endif; ?>>

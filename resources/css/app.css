@@ -4,7 +4,7 @@
 @import "./contact.css" layer(components);
 @import "./about.css" layer(components);
 @import "./testimonials.css" layer(components);
-@source "../../html";
+@source "../../php/templates";
 @source "../../public/js/app.js";
 
 @font-face {

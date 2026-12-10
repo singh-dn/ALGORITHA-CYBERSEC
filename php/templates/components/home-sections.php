@@ -131,5 +131,5 @@
     </div>
   </section>
   <?php view('components/cybersecurity-faq'); ?>
-  <?php view('components/home-enquiry', compact('config', 'services', 'preview') + $enquiry); ?>
+  <?php view('components/home-enquiry', compact('config', 'services', 'preview', 'path')); ?>
 </div>

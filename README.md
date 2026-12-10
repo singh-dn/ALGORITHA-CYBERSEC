@@ -1,6 +1,6 @@
 # Algoritha Security
 
-A server-rendered corporate website for Algoritha Security, built with PHP 8.4+, MySQL 8.4, Tailwind CSS 4 and vanilla JavaScript. The public site includes a homepage, eight service detail pages, a services directory, About, Centre for Police Technology, Contact and an enquiry privacy page.
+Algoritha Security uses plain HTML pages, CSS and vanilla JavaScript. PHP 8.4 handles routing and the single enquiry endpoint. All enquiry forms save to the same MySQL table.
 
 ## Project layout
 
@@ -10,13 +10,14 @@ A server-rendered corporate website for Algoritha Security, built with PHP 8.4+,
 | `public/css/` | Browser-ready styles, including compiled minified Tailwind CSS |
 | `public/js/` | Site and page-specific JavaScript modules |
 | `public/assets/` | Images, fonts and video |
-| `html/` | PHP-rendered HTML layouts, page templates and reusable components |
-| `php/` | Request handling, routes, SEO, enquiries and database access |
+| `html/` | Ready-to-serve HTML pages |
+| `php/` | Routing and the shared enquiry handler |
+| `php/templates/` | Shared page layout and form used to generate the HTML |
 | `resources/css/` | Tailwind source and shared design styles |
 | `content/` | Service descriptions, editorial copy and testimonial content |
 | `config/` | Environment configuration and an example local config |
 | `database/migrations/` | Versioned MySQL schema changes |
-| `bin/` | CLI tools for migrations and static preview export |
+| `bin/` | CLI tools for migrations, HTML generation and preview export |
 | `dist/` | Generated HTML preview, public assets, robots.txt and redirect rules |
 | `licenses/` | Licence for the bundled Manrope font |
 
@@ -26,12 +27,12 @@ Install PHP 8.4+ with `pdo_mysql` and sessions enabled, and make sure PHP can wr
 
 ```sh
 cp config/local.example.php config/local.php
-# Set the MySQL credentials and enquiry table name in config/local.php.
+# Set the MySQL credentials and enquiry table name in config/database.local.php.
 php bin/migrate.php
 php -S 127.0.0.1:8080 -t public public/router.php
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The homepage, Contact and service-page enquiries all save to the configured MySQL table. The homepage review step submits to the server after confirmation. The service assessment widget is an interactive demo. Informational pages load before MySQL is configured.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The homepage, Contact and service pages use the same form and submit to `/enquiry/`. Pages load without a database connection.
 
 Run the following against your database to review saved enquiries. Substitute your table name for `enquiries` if you changed the default.
 
@@ -41,7 +42,7 @@ FROM enquiries
 ORDER BY id DESC;
 ```
 
-Rebuild the compiled assets after CSS or template edits.
+The files in `html/` are served as written. To update all pages from their shared layout, form or service content, run `php bin/build-html.php`. For changes that also affect CSS, rebuild both from source.
 
 ```sh
 npm ci
@@ -49,6 +50,8 @@ npm run build
 ```
 
 Use `npm run watch:css` for continuous CSS builds. Add a service in `content/services.php` to create its detail page, sitemap entry and contact form option. Register other informational pages in `php/routes.php`.
+
+After changing CSS or JavaScript, bump `ASSET_VERSION` in `php/View.php` and run `php bin/build-html.php`. Every page uses that version in its stylesheet and script URLs so browsers request the updated files.
 
 ## Browser preview
 
@@ -68,7 +71,7 @@ Each primary page supplies its own title, meta description and social sharing me
 
 ## Configuration
 
-The values below can be set as server environment variables or in the ignored `config/local.php`. Environment variables take precedence.
+Site settings can be set in `config/local.php` or through environment variables. Keep all MySQL settings in the private `config/database.local.php` file. On Hostinger, put it in `algoritha-deploy/` outside `public_html`.
 
 | Setting | Description |
 | --- | --- |
@@ -84,7 +87,7 @@ The same table setting is used by the migration command and every enquiry form. 
 
 ## Deploy to PHP hosting
 
-Use the [deployment guide](deploy/README.md) for server setup, the SQL template, preflight checks, and the option to keep earlier forms available during the cutover. Enquiry pages send `Cache-Control: no-store` because they include session-specific form tokens. Use shared PHP session storage if running multiple application servers.
+Use the [deployment guide](deploy/README.md) for server setup, the SQL template, preflight checks, and the option to keep earlier forms available during the cutover. The shared `/enquiry/` endpoint issues session tokens separately, so the HTML files can be cached.
 
 ## Existing site migration
 

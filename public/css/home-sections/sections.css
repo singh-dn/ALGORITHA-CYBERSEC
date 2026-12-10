@@ -1075,59 +1075,6 @@
   margin-top: .45rem;
 }
 
-.cyber-enquiry__review {
-  width: min(32.5rem, 91vw);
-  max-height: 85vh;
-  padding: clamp(22px, 4vw, 35px);
-  border: 1px solid #bacce5;
-  border-radius: 18px;
-  color: #102b48;
-  overflow-wrap: anywhere;
-}
-
-.cyber-enquiry__review::backdrop {
-  background: #050c1ab3;
-}
-
-.cyber-enquiry__review h3 {
-  font-size: 1.55rem;
-  font-weight: 750;
-  letter-spacing: -.03em;
-}
-
-.cyber-enquiry__review dl {
-  margin-block: 1.25rem;
-}
-
-.cyber-enquiry__review dt {
-  margin-top: .75rem;
-  font-weight: 750;
-}
-
-.cyber-enquiry__review dd {
-  color: #3d5571;
-  white-space: pre-wrap;
-}
-
-.cyber-enquiry__review-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-}
-
-.cyber-enquiry__review-actions .button {
-  border: 1px solid #8097b4;
-  border-radius: 999px;
-  background: #fff;
-  color: #102b48;
-}
-
-.cyber-enquiry__review-actions :is([data-enquiry-draft], [data-enquiry-send]) {
-  border-color: #102b48;
-  background: #102b48;
-  color: #fff;
-}
-
 @media (min-width: 42rem) {
   .cyber-enquiry__panel .form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

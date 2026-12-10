@@ -2,7 +2,7 @@
 $service = $page['service'];
 $slug = $page['slug'];
 $redTeaming = $slug === 'vapt-red-teaming';
-$content = ($service['editorial'] ?? []) + (require dirname(__DIR__, 2) . '/content/service-editorial-defaults.php');
+$content = ($service['editorial'] ?? []) + (require dirname(__DIR__, 3) . '/content/service-editorial-defaults.php');
 $formCopy = $content['formCopy'] ?? null;
 $consultationHref = '#enquiry';
 $heroPhoto = $page['shareImage'] ?? null;
@@ -61,7 +61,7 @@ $heroPhoto = $page['shareImage'] ?? null;
     <?php view('components/service-assessment', [
         'processHref' => '#rt-editorial-process',
         'serviceTitle' => $service['title'],
-        'assessment' => $redTeaming ? (require dirname(__DIR__, 2) . '/content/red-teaming.php')['assessment'] : $content['assessment'],
+        'assessment' => $redTeaming ? (require dirname(__DIR__, 3) . '/content/red-teaming.php')['assessment'] : $content['assessment'],
     ] + compact('consultationHref')); ?>
 
     <?php view('components/cybersecurity-faq', [
@@ -89,16 +89,9 @@ $heroPhoto = $page['shareImage'] ?? null;
                 <?php endif; ?>
                 <?php view('components/enquiry-form', [
                     'preview' => $preview ?? false,
-                    'fields' => ($preview ?? false) ? ['service' => $slug] : $fields,
-                    'errors' => $errors ?? [],
-                    'success' => $success ?? false,
-                    'successName' => $successName ?? '',
-                    'fixedService' => $formCopy ? $service['title'] : null,
-                    'formCopy' => $formCopy,
-                    'csrf' => $csrf ?? '',
-                    'formAction' => $formAction ?? $path . '#enquiry',
+                    'fields' => ['service' => $slug],
                     'services' => $services + [$slug => $service],
-                ] + compact('config')); ?>
+                ] + compact('config', 'path')); ?>
             </div>
         </div>
     </section>

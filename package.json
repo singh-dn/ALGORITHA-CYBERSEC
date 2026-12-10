@@ -4,7 +4,8 @@
   "private": true,
   "description": "Algoritha Security corporate website",
   "scripts": {
-    "build": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify",
+    "build": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify && npm run build:html",
+    "build:html": "php bin/build-html.php",
     "watch:css": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch",
     "dev": "php -S 0.0.0.0:${PORT:-8080} -t public public/router.php"
   },

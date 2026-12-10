@@ -1,4 +1,4 @@
-<?php $cyberServices = require dirname(__DIR__, 2) . '/content/home-cyber-services.php'; ?>
+<?php $cyberServices = require dirname(__DIR__, 3) . '/content/home-cyber-services.php'; ?>
 <section class="cyber-solutions" id="cybersecurity-solutions" aria-labelledby="cyber-solutions-title">
   <div class="blue-wave cyber-solutions__wave" aria-hidden="true"><canvas width="73" height="768"></canvas></div>
 

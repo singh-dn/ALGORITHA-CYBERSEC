@@ -30,7 +30,7 @@
 </section>
 
 <?php
-$testimonialContent = require dirname(__DIR__, 2) . '/content/testimonials.php';
+$testimonialContent = require dirname(__DIR__, 3) . '/content/testimonials.php';
 $showSamples = ($preview ?? false) && $testimonialContent['approved'] === [];
 $testimonials = $showSamples ? $testimonialContent['samples'] : $testimonialContent['approved'];
 if ($testimonials !== []) {

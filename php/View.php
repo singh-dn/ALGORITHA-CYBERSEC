@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+const ASSET_VERSION = '1.2.1';
+
 function e(string|int $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -10,7 +12,7 @@ function e(string|int $value): string
 function view(string $name, array $data = []): void
 {
     extract($data, EXTR_SKIP);
-    require dirname(__DIR__) . '/html/' . $name . '.php';
+    require __DIR__ . '/templates/' . $name . '.php';
 }
 
 function asset(string $filename): string
@@ -21,6 +23,10 @@ function asset(string $filename): string
         default => 'assets',
     };
     $path = '/' . $directory . '/' . $filename;
+    if ($directory === 'css' || $directory === 'js') {
+        return $path . '?v=' . ASSET_VERSION;
+    }
+
     static $urls = [];
 
     return $urls[$path] ??= $path . '?v=' . substr(hash_file('sha256', dirname(__DIR__) . '/public' . $path), 0, 16);

@@ -17,7 +17,7 @@ $services = require $root . '/content/services.php';
 $pages = require $root . '/php/routes.php';
 $upstream = "http://127.0.0.1:{$port}";
 
-$publicPaths = [];
+$publicPaths = ['enquiry'];
 foreach (array_keys($pages) as $path) {
     if ($path !== '/') {
         $publicPaths[] = preg_quote(trim($path, '/'), '~');

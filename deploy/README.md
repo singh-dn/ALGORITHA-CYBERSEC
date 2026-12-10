@@ -2,12 +2,12 @@
 
 For Hostinger Cloud or Web hosting, use [the Hostinger deployment guide](HOSTINGER.md) for the fixed public web root and automated publishing.
 
-The PHP release serves www-facing pages from `public/`. The live domain in the supplied production configuration is `https://algoritha.in`. PHP 8.4+, the `pdo_mysql` and session extensions, and MySQL 8.4 are required. The compiled CSS and public assets are included.
+The release uses `public/` as its document root and serves the HTML files from `html/`. The enquiry forms all submit to `/enquiry/`. PHP 8.4+, the `pdo_mysql` and session extensions, and MySQL 8.4 are required. The compiled CSS and public assets are included.
 
 ## Set up the release
 
 1. Extract the project outside the existing site's document root. Point a new PHP virtual host to the extracted project's `public/` directory. Enable HTTPS for the public endpoint, and enable Apache's rewrite and headers modules if using the included `public/.htaccess` rules. The runtime must be able to write to its PHP session directory.
-2. Copy `config/production.example.php` to `config/local.php` and fill in the database host, port, name, username, password and enquiry table. Keep `config/local.php` outside the document root. Set `DB_SSL_CA` to the CA file on the host if the remote SQL service requires one. Prefer environment variables where supported. They override the file.
+2. Copy `config/production.example.php` to `config/local.php` for the site settings. Keep the database host, port, name, username, password and enquiry table in `config/database.local.php`, outside the document root. Set `DB_SSL_CA` there if the remote SQL service requires a CA file.
 3. Create the database with the `utf8mb4` character set. Use SQL credentials with schema permissions for the migration, then run the application using a separate account with `INSERT` on the enquiry table. Run the preflight check with the same settings the application uses.
 
 ```sh

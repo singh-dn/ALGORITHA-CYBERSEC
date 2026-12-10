@@ -28,10 +28,7 @@
             <p class="contact-kicker">Project enquiry</p>
             <h2>Tell us what<br class="contact-form-break"> you need.</h2>
             <p class="contact-form-intro">Share a brief overview and the best email address to reach you.</p>
-            <?php view('components/enquiry-form', compact('config', 'services', 'fields', 'errors', 'success') + [
-                'preview' => $preview ?? false,
-                'csrf' => $csrf ?? '',
-            ]); ?>
+            <?php view('components/enquiry-form', compact('config', 'services', 'path') + ['preview' => $preview ?? false]); ?>
         </div>
     </div>
 </section>

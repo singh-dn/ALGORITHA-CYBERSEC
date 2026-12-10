@@ -19,56 +19,64 @@ function startContactSession(bool $secure): void
     }
 }
 
-function contactPage(string $method, array $config, array $services, string $path, string $defaultService, bool $scopingForm = false, array $domains = []): array
+function handleEnquiry(string $method, array $config, array $services, array $pages, ?string $legacyPath = null): void
 {
     require_once __DIR__ . '/Database.php';
 
-    startContactSession($config['secure']);
-    $formAction = $path . ($domains === [] ? '#enquiry' : '#cybersecurity-enquiry');
-    $fields = ['name' => '', 'email' => '', 'organisation' => '', 'service' => '', 'message' => '', 'domain' => ''];
-    $errors = [];
-    $success = false;
-    $successName = '';
-
-    if ($method === 'GET') {
-        $success = isset($_SESSION['enquiry_receipts'][$path]);
-        if ($success) {
-            $successName = $_SESSION['enquiry_receipts'][$path];
-            unset($_SESSION['enquiry_receipts'][$path]);
-        }
-        $requested = $_GET['service'] ?? $defaultService;
-        $fields['service'] = $defaultService;
-        if (!$scopingForm && is_string($requested) && isset($services[$requested])) {
-            $fields['service'] = $requested;
-        }
+    $source = $legacyPath ?? ($method === 'POST' ? ($_POST['source_path'] ?? null) : ($_GET['source_path'] ?? null));
+    $path = is_string($source) && isset($pages[$source]) && pageHasEnquiry($source, $pages[$source])
+        ? $source
+        : '/contact-us/';
+    $page = $pages[$path];
+    $slug = $page['slug'] ?? '';
+    if (isset($page['service'])) {
+        $services += [$slug => $page['service']];
     }
 
+    startContactSession($config['secure']);
+    $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+    $requested = $_GET['service'] ?? $slug;
+    $fields = [
+        'name' => '',
+        'email' => '',
+        'organisation' => '',
+        'service' => is_string($requested) && isset($services[$requested]) ? $requested : '',
+        'message' => '',
+        'domain' => '',
+    ];
+    $errors = [];
+    $status = 200;
+    $success = $method === 'GET' && !$json && isset($_GET['received'], $_SESSION['enquiry_receipts'][$path]);
+
     if ($method === 'POST') {
-        $token = $_POST['csrf_token'] ?? null;
+        $token = $_POST['csrf_token'] ?? '';
+        $activeToken = $_SESSION['contact_tokens'][$path] ?? '';
+        $receivedToken = $_SESSION['enquiry_receipts'][$path] ?? '';
         if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 49152) {
-            http_response_code(413);
+            $status = 413;
             $errors['form'] = 'The submission was too large. Please shorten your message and try again.';
         } else {
-            foreach ($fields as $field => $default) {
-                $value = $_POST[$field] ?? $default;
+            foreach (array_keys($fields) as $field) {
+                $value = $_POST[$field] ?? $fields[$field];
                 $fields[$field] = is_string($value) ? trim($value) : '';
             }
-            if ($scopingForm) {
-                $fields['service'] = $defaultService;
-                $fields['organisation'] = '';
-            }
-            if ($domains === []) {
-                $fields['domain'] = '';
-            } else {
+            if ($legacyPath === '/' && $fields['service'] === '') {
                 $fields['service'] = 'general';
             }
-            if (!is_string($token) || $token === '' || !hash_equals($_SESSION['contact_tokens'][$path] ?? '', $token)) {
-                http_response_code(403);
-                $errors['form'] = 'This form expired. Please submit it again.';
+            if ($legacyPath !== '/' || !in_array($fields['domain'], require dirname(__DIR__) . '/content/enquiry-domains.php', true)) {
+                $fields['domain'] = '';
+            }
+
+            if (is_string($token) && $token !== '' && hash_equals($receivedToken, $token)) {
+                $success = true;
+            } elseif (!is_string($token) || $token === '' || !hash_equals($activeToken, $token)) {
+                $status = 403;
+                $errors['form'] = $token === '' ? 'Review your enquiry and submit it here.' : 'This form expired. Please submit it again.';
             } else {
-                $errors = validateEnquiry($fields, $services, $scopingForm, $domains);
+                $legacyScoping = $legacyPath !== null && isset($page['service']['editorial']['formCopy']);
+                $errors = validateEnquiry($fields, $services, $legacyScoping);
                 if ($errors !== []) {
-                    http_response_code(422);
+                    $status = 422;
                 } else {
                     try {
                         if (($_POST['company_website'] ?? '') === '') {
@@ -78,15 +86,13 @@ function contactPage(string $method, array $config, array $services, string $pat
                             saveEnquiry($config['database'], $fields, hash('sha256', $token), $path);
                         }
                         unset($_SESSION['contact_tokens'][$path]);
-                        $_SESSION['enquiry_receipts'][$path] = $scopingForm ? $fields['name'] : '';
-                        session_write_close();
-                        header('Location: ' . $formAction, true, 303);
-                        exit;
+                        $_SESSION['enquiry_receipts'][$path] = $token;
+                        $success = true;
                     } catch (PDOException | InvalidArgumentException $error) {
                         $reference = enquiryErrorCategory($error) . '-' . bin2hex(random_bytes(6));
                         $details = $error instanceof PDOException ? databaseFailureDetails($error) : $error->getMessage();
                         error_log("Enquiry storage failed. Reference {$reference}. {$details}");
-                        http_response_code(503);
+                        $status = 503;
                         $errors['form'] = "We could not save your enquiry. Please try again or contact us by email. Reference {$reference}.";
                     }
                 }
@@ -94,12 +100,35 @@ function contactPage(string $method, array $config, array $services, string $pat
         }
     }
 
-    $csrf = $_SESSION['contact_tokens'][$path] ??= bin2hex(random_bytes(32));
+    $csrf = $success ? '' : ($_SESSION['contact_tokens'][$path] ??= bin2hex(random_bytes(32)));
     session_write_close();
-    return compact('fields', 'errors', 'success', 'successName', 'csrf', 'formAction');
+
+    if ($json) {
+        header('Content-Type: application/json; charset=utf-8');
+        http_response_code($status);
+        echo json_encode($method === 'GET'
+            ? ['token' => $csrf]
+            : ['message' => $success ? 'Your enquiry was received. Thank you for contacting Algoritha.' : implode(' ', $errors)],
+            JSON_THROW_ON_ERROR);
+        return;
+    }
+
+    if ($method === 'POST' && $success) {
+        header('Location: /enquiry/?source_path=' . rawurlencode($path) . '&received=1', true, 303);
+        return;
+    }
+
+    header('Content-Type: text/html; charset=utf-8');
+    http_response_code($status);
+    $page = [
+        'view' => 'enquiry',
+        'title' => 'Project Enquiry',
+        'description' => 'Send an enquiry to Algoritha Security.',
+    ];
+    view('layout', compact('config', 'services', 'path', 'page', 'fields', 'errors', 'success', 'csrf') + ['indexable' => false]);
 }
 
-function validateEnquiry(array $fields, array $services, bool $scopingForm, array $domains): array
+function validateEnquiry(array $fields, array $services, bool $scopingForm): array
 {
     $errors = [];
     if (!validEnquiryText($fields['name'], 1, 120)) {
@@ -113,9 +142,6 @@ function validateEnquiry(array $fields, array $services, bool $scopingForm, arra
     }
     if ($fields['service'] !== 'general' && !isset($services[$fields['service']])) {
         $errors['service'] = 'Choose a service or select General enquiry.';
-    }
-    if ($domains !== [] && !in_array($fields['domain'], $domains, true)) {
-        $errors['domain'] = 'Choose a security domain or select Not sure yet.';
     }
     if (!validEnquiryText($fields['message'], $scopingForm ? 0 : 10, 2500)) {
         $errors['message'] = $scopingForm ? 'Enter an objective of up to 2,500 characters.' : 'Enter a message of 10 to 2,500 characters.';
