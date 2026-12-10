@@ -1,0 +1,213 @@
+.page-footer {
+  overflow: clip;
+  background: #fff;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: normal;
+}
+
+.page-footer__wordmark {
+  box-sizing: border-box;
+  padding: clamp(43px, 6.65vw, 113px) 12px 0;
+  transform: translateY(.105em);
+  color: transparent;
+  -webkit-text-stroke: 1px #333b504f;
+  font-size: min(13.4vw, 225px);
+  font-weight: 600;
+  line-height: .85;
+  letter-spacing: -.078em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.page-footer__panel {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 65% 92% at 50% -24%, #3982fb 0%, transparent 100%),
+    radial-gradient(ellipse 84% 110% at 103% 113%, #092d7a 0%, transparent 76%),
+    linear-gradient(175deg, #155fd4 0%, #104bab 51%, #123c90 100%);
+}
+
+.page-footer__panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(54 127 245 / 32%), transparent 32%, rgb(5 29 86 / 26%) 100%),
+    repeating-linear-gradient(90deg,
+      rgb(1 24 85 / 32%) 0,
+      rgb(2 30 101 / 24%) 2px,
+      rgb(255 255 255 / 17%) 5px,
+      rgb(173 209 255 / 12%) 13px,
+      rgb(151 203 255 / 2%) 25px,
+      transparent 68px);
+  content: "";
+  pointer-events: none;
+}
+
+.page-footer__inner {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(190px, .85fr) minmax(0, 1.7fr);
+  gap: clamp(30px, 7.25vw, 115px);
+  width: min(88%, 1280px);
+  min-height: clamp(330px, 30vw, 420px);
+  margin-inline: auto;
+  padding-block: clamp(48px, 6.2vw, 94px);
+}
+
+.page-footer__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.page-footer__home {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.page-footer__home img {
+  display: block;
+  width: 9rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.page-footer__tagline {
+  margin: 14px 0 0;
+  font-size: clamp(22px, 2.35vw, 34px);
+  font-weight: 550;
+  line-height: 1.14;
+  letter-spacing: -.04em;
+}
+
+.page-footer__copyright {
+  margin: 0;
+  color: #e2edff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.page-footer__navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(21px, 3.75vw, 63px);
+}
+
+.page-footer__group h2 {
+  margin: 0 0 18px;
+  font-size: clamp(15px, 1.45vw, 19px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.022em;
+}
+
+.page-footer__group ul {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-footer__group a {
+  color: #edf4ff;
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 1.35;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.page-footer__group a:hover {
+  text-decoration: underline;
+}
+
+.page-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (max-width: 830px) {
+  .page-footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .page-footer__brand {
+    display: contents;
+  }
+
+  .page-footer__copyright {
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-footer__navigation {
+    gap: 14px;
+  }
+
+  .page-footer__group h2 {
+    margin-bottom: 13px;
+  }
+
+  .page-footer__group ul {
+    gap: 11px;
+  }
+}
+
+.footer-matrix {
+  position: relative;
+  display: grid;
+  min-height: clamp(8.75rem, 21vw, 22rem);
+  overflow: hidden;
+  place-items: center;
+}
+
+.site-footer .footer-matrix {
+  margin-block-start: 1.2rem;
+}
+
+.footer-matrix__wordmark {
+  position: relative;
+  width: min(87%, 68rem);
+  aspect-ratio: 442 / 61;
+  overflow: hidden;
+  opacity: .9;
+}
+
+/* The crop isolates the lettering in the original 600 × 104 logo. */
+.footer-matrix__wordmark img {
+  position: absolute;
+  top: calc(-25 / 61 * 100%);
+  left: calc(-152 / 442 * 100%);
+  width: calc(600 / 442 * 100%);
+  max-width: none;
+  height: auto;
+}
+
+.footer-matrix__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.footer-matrix[data-ready] .footer-matrix__wordmark {
+  opacity: 0;
+}
+
+.footer-matrix[data-ready] .footer-matrix__canvas {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .footer-matrix[data-ready] {
+    cursor: crosshair;
+  }
+}

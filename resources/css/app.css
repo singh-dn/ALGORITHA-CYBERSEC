@@ -1,0 +1,472 @@
+@import "tailwindcss" source(none);
+@import "./home-hero.css" layer(components);
+@import "./site-nav.css" layer(components);
+@import "./contact.css" layer(components);
+@import "./about.css" layer(components);
+@import "./testimonials.css" layer(components);
+@source "../../html";
+@source "../../public/js/app.js";
+
+@font-face {
+    font-family: Manrope;
+    src: url("/assets/manrope-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: Manrope, system-ui, sans-serif;
+    --color-ink: #101917;
+    --color-ink-muted: #42534d;
+    --color-night: #111b18;
+    --color-forest: #172622;
+    --color-muted: #b2c5bb;
+    --color-paper: #f6f7f0;
+    --color-accent: #e1f38e;
+    --color-edge: #d6ddd1;
+}
+
+@layer base {
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    body {
+        color: var(--color-ink);
+        background: var(--color-paper);
+        line-height: 1.65;
+    }
+
+    h1, h2, h3, dt {
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -.035em;
+    }
+
+    h2 {
+        font-size: clamp(1.9rem, 4vw, 3.4rem);
+    }
+
+    button, summary {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    ::selection {
+        color: var(--color-ink);
+        background: var(--color-accent);
+    }
+}
+
+@layer components {
+    .shell {
+        width: min(100% - clamp(2.5rem, 9vw, 9rem), 76rem);
+        margin-inline: auto;
+    }
+
+    .skip-link {
+        position: fixed;
+        z-index: 10;
+        top: .75rem;
+        left: 1rem;
+        transform: translateY(-180%);
+        padding: .75rem 1rem;
+        color: var(--color-ink);
+        background: var(--color-accent);
+    }
+
+    .skip-link:focus {
+        transform: translateY(0);
+    }
+
+    .site-footer {
+        color: #fff;
+        background: var(--color-night);
+    }
+
+    .brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+
+    .brand img {
+        width: clamp(8.5rem, 18vw, 11.25rem);
+        height: auto;
+    }
+
+    .footer-links a:hover {
+        color: var(--color-accent);
+    }
+
+    .eyebrow {
+        margin-bottom: 1rem;
+        font-size: .875rem;
+        font-weight: 800;
+        letter-spacing: .115em;
+        text-transform: uppercase;
+        color: #435947;
+    }
+
+    .page-intro .eyebrow,
+    .section-dark .eyebrow {
+        color: var(--color-accent);
+    }
+
+    .page-intro h1 {
+        font-size: clamp(2.6rem, 7vw, 5.45rem);
+        line-height: 1.02;
+        letter-spacing: -.065em;
+        text-wrap: balance;
+    }
+
+    .button {
+        display: inline-flex;
+        min-height: 3.1rem;
+        align-items: center;
+        justify-content: center;
+        padding: .65rem 1.15rem;
+        border: 1px solid transparent;
+        border-radius: .4rem;
+        font-size: .95rem;
+        font-weight: 800;
+        transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .button-primary {
+        color: var(--color-ink);
+        background: var(--color-accent);
+    }
+
+    .button-primary:hover {
+        background: #effcb7;
+    }
+
+    .button-dark {
+        color: #fff;
+        background: var(--color-night);
+    }
+
+    .button-dark:hover {
+        background: #2e483d;
+    }
+
+    .button:disabled {
+        cursor: default;
+        opacity: .65;
+    }
+
+    .button-outline {
+        color: #fff;
+        border-color: #ffffff75;
+        background: #111b1855;
+    }
+
+    .button-outline:hover {
+        background: #283a32;
+    }
+
+    .section {
+        padding-block: clamp(3.4rem, 7vw, 6.5rem);
+    }
+
+    .section-light {
+        color: var(--color-ink);
+        background: var(--color-paper);
+    }
+
+    .section-dark {
+        color: #fff;
+        background: var(--color-forest);
+    }
+
+    .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .text-link,
+    .back-link {
+        font-weight: 800;
+        text-decoration: underline;
+        text-decoration-thickness: .08em;
+        text-underline-offset: .22em;
+    }
+
+    .text-link:hover {
+        text-decoration-thickness: .16em;
+    }
+
+    .section-dark .text-link,
+    .back-link {
+        color: var(--color-accent);
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: .85rem;
+    }
+
+    .service-card {
+        position: relative;
+        padding: clamp(1.25rem, 2.5vw, 1.75rem);
+        border: 1px solid var(--color-edge);
+        border-radius: .55rem;
+        background: #fff;
+        transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .service-card:focus-within,
+    .service-card:hover {
+        border-color: #6e846b;
+        background: #fafcf2;
+    }
+
+    .service-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .service-card a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: .55rem;
+    }
+
+    .service-card a:hover,
+    .service-card a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+
+    .service-card p {
+        margin-top: .7rem;
+        color: var(--color-ink-muted);
+    }
+
+    .split {
+        display: grid;
+        gap: clamp(1.25rem, 5vw, 5rem);
+    }
+
+    .body-copy,
+    .service-details,
+    .prose-content {
+        color: var(--color-ink-muted);
+        font-size: clamp(1rem, 1.6vw, 1.13rem);
+    }
+
+    .section-dark .body-copy {
+        color: #d4e0da;
+    }
+
+    .body-copy > * + *,
+    .prose-content > * + * {
+        margin-top: 1rem;
+    }
+
+    .prose-content > h2:not(:first-child) {
+        margin-top: 2.3rem;
+    }
+
+    .prose-content h2 {
+        color: var(--color-ink);
+        font-size: clamp(1.45rem, 3vw, 2.1rem);
+    }
+
+    .prose-content p {
+        max-width: 45rem;
+    }
+
+    .body-copy .text-link {
+        display: inline-block;
+    }
+
+    .contact-band {
+        padding-block: clamp(2.3rem, 5vw, 4rem);
+        color: var(--color-ink);
+        background: var(--color-accent);
+    }
+
+    .contact-band h2 {
+        font-size: clamp(1.8rem, 4.2vw, 3.05rem);
+    }
+
+    .site-footer {
+        padding-block-start: clamp(2.4rem, 5vw, 4rem);
+    }
+
+    .footer-content {
+        display: grid;
+        gap: 1.75rem;
+    }
+
+    .footer-links {
+        display: grid;
+        align-content: start;
+        justify-items: start;
+        gap: .5rem;
+    }
+
+    .footer-base {
+        margin-top: 2.5rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid #ffffff24;
+        color: var(--color-muted);
+    }
+
+    .page-intro {
+        padding-block: clamp(3.2rem, 7.5vw, 6.2rem);
+        background: radial-gradient(ellipse at 90% 20%, #28413a 0, transparent 60%), var(--color-night);
+        color: #fff;
+    }
+
+    .page-intro h1 {
+        max-width: 64rem;
+        font-size: clamp(2.4rem, 6.8vw, 5.25rem);
+        text-wrap: initial;
+    }
+
+    .page-intro h1 + p {
+        max-width: 42rem;
+        margin-top: 1.3rem;
+        color: #d4e0da;
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+    }
+
+    .service-details > div {
+        padding-block: 1.25rem;
+        border-top: 1px solid var(--color-edge);
+    }
+
+    .service-details dt {
+        color: var(--color-ink);
+        font-size: 1.15rem;
+    }
+
+    .service-details dd {
+        margin-top: .45rem;
+    }
+
+    .form-grid {
+        display: grid;
+        gap: 1.2rem;
+        margin-top: 1.45rem;
+    }
+
+    .enquiry-form label {
+        display: block;
+        margin-bottom: .35rem;
+        font-weight: 800;
+    }
+
+    .enquiry-form label span,
+    #form-note {
+        color: var(--color-ink-muted);
+        font-size: .9rem;
+        font-weight: 500;
+    }
+
+    #form-note {
+        margin-block: 1.15rem;
+    }
+
+    .enquiry-form a,
+    .form-status a {
+        text-decoration: underline;
+        text-underline-offset: .15em;
+    }
+
+    .enquiry-form :is(input, select, textarea) {
+        width: 100%;
+        min-height: 2.85rem;
+        padding: .56rem .68rem;
+        border: 1px solid #879991;
+        border-radius: .35rem;
+        background: #fff;
+        color: var(--color-ink);
+    }
+
+    .enquiry-form select {
+        appearance: none;
+        padding-right: 2rem;
+        background: linear-gradient(45deg, transparent 50%, #42534d 50%) right 1rem center / .3rem .3rem no-repeat,
+            linear-gradient(135deg, #42534d 50%, transparent 50%) right .72rem center / .3rem .3rem no-repeat;
+    }
+
+    .enquiry-form [aria-invalid] {
+        border-color: #982d24;
+    }
+
+    .form-status {
+        margin-top: 1.2rem;
+        padding: .75rem 1rem;
+        border-left: 3px solid currentColor;
+        border-radius: .25rem;
+    }
+
+    .form-status.success {
+        background: #e8f4e8;
+        color: #225530;
+    }
+
+    .field-error,
+    .form-status.error {
+        color: #88251e;
+    }
+
+    .form-status.error {
+        background: #fff0ee;
+    }
+
+    .form-status ul {
+        list-style: disc;
+        padding-left: 1.1rem;
+    }
+
+    .field-error {
+        margin-top: .3rem;
+        font-size: .9rem;
+    }
+
+    @media (min-width: 42rem) {
+        .split {
+            grid-template-columns: 1fr 1.1fr;
+        }
+
+        .footer-content {
+            grid-template-columns: 1.4fr 1fr 1fr;
+        }
+
+        .form-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .form-wide {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .button, .service-card {
+            transition: none;
+        }
+    }
+}
