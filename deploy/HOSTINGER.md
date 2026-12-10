@@ -1,0 +1,57 @@
+# Deploy Algoritha Cybersecurity on Hostinger
+
+Use a separate Custom PHP/HTML website for the first deployment. The final public URL is `https://algoritha.in/`. Connect Git to the new website and leave live WordPress routing in place until the cutover.
+
+## Set up the staging website
+
+1. In hPanel, go to **Websites → Add website → Custom PHP/HTML → Use temporary domain**. Check its **FTP Accounts** or **SSH Access** panel for the absolute path to its website folder. The commands below use `SITE` for that folder, one level above `public_html`.
+2. In the staging dashboard, go to **Advanced → Git → Connect with GitHub**. Authorize the destination repository, select branch `main` and deploy it to a Git checkout named `algoritha-cybersec` alongside `public_html`. If your Git screen only permits paths under `public_html`, clone with SSH and a repository-scoped read-only deploy key instead. The checkout must contain its Git metadata and be readable by SSH or cron.
+3. In the staging dashboard, open **Databases → Add database** and create a dedicated database. Download the WordPress files and database backups separately before planning the live switch.
+4. In SSH, set `SITE` to the actual website directory and run these commands once. The config file stays beside the site, outside `public_html` and the Git checkout.
+
+```sh
+SITE=/home/YOUR_ACCOUNT/domains/YOUR_STAGING_DOMAIN
+REPO="$SITE/algoritha-cybersec"
+mkdir -p "$SITE/algoritha-deploy"
+chmod 755 "$SITE/algoritha-deploy"
+install -m 600 "$REPO/config/production.example.php" "$SITE/algoritha-deploy/local.php"
+```
+
+Edit `algoritha-deploy/local.php`. Use the staging HTTPS address for `APP_URL`, set `SITE_INDEXABLE` to `false`, and enter the staging database details shown by hPanel, including any account prefixes. Verify that PHP 8.4 and `pdo_mysql` are available:
+
+```sh
+/opt/alt/php84/usr/bin/php -v
+/opt/alt/php84/usr/bin/php -m
+```
+
+Run the migrations once using the staging database credentials. Use a temporary local link in the private checkout, then remove the link.
+
+```sh
+ln -s "$SITE/algoritha-deploy/local.php" "$REPO/config/local.php"
+/opt/alt/php84/usr/bin/php "$REPO/bin/migrate.php"
+unlink "$REPO/config/local.php"
+```
+
+Use an empty staging `public_html`; move the temporary welcome page out first if Hostinger created one. Publish and test the staging site.
+
+```sh
+bash "$REPO/deploy/hostinger-publish.sh" "$SITE"
+```
+
+The publisher runs database preflight, publishes compiled public assets and activates the PHP release. It refuses a WordPress document root or a foreign index file. Visit the staging URL, inspect CSS and images, and submit test enquiries from the homepage, Contact and a service page. Check the rows in the staging database. The default CLI path can be overridden by setting `PHP_BIN` to a verified PHP 8.4+ executable.
+
+## Automatic deployment
+
+If hPanel can keep the checkout outside `public_html`, turn on **Auto-deployment** in the Git panel. In hPanel, add a **Custom** cron job to run the publisher every five minutes, replacing the two example paths with your actual paths.
+
+```sh
+/bin/bash /home/YOUR_ACCOUNT/domains/YOUR_STAGING_DOMAIN/algoritha-cybersec/deploy/hostinger-publish.sh /home/YOUR_ACCOUNT/domains/YOUR_STAGING_DOMAIN
+```
+
+Hostinger processes the GitHub push and updates the private checkout. Cron then promotes the new commit and refreshes its public files. It skips an already active commit. With a manual SSH clone, configure the cron command to run `git -C "$REPO" pull --ff-only` before the publisher. Test a new commit on staging and check both Hostinger deployment history and cron output. This setup does not need a public custom webhook receiver.
+
+To roll back the PHP release, give the publisher a previously tested commit SHA. Rollback re-publishes its code and assets. Database migrations and data have a separate backup and recovery plan. Remove old releases from the private `releases` directory periodically after confirming the active commit and retaining your rollback revision.
+
+## Switch the live domain
+
+Use a separate production database and host-side configuration. Set `APP_URL` to `https://algoritha.in` and enable indexing at cutover. Arrange with Hostinger how to connect the tested PHP site to that domain while keeping the seven WordPress form URLs and their submission handlers in service. Test that routing before switching traffic. The virtual-host bridge in [the generic deployment guide](README.md) requires server access and is not installed by this publisher. Verify the production forms and sitemap after switching.

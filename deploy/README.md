@@ -1,5 +1,7 @@
 # Deploy Algoritha Security
 
+For Hostinger Cloud or Web hosting, use [the Hostinger deployment guide](HOSTINGER.md) for the fixed public web root and automated publishing.
+
 The PHP release serves www-facing pages from `public/`. The live domain in the supplied production configuration is `https://algoritha.in`. PHP 8.4+, the `pdo_mysql` and session extensions, and MySQL 8.4 are required. The compiled CSS and public assets are included.
 
 ## Set up the release
