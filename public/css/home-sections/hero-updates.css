@@ -5,7 +5,6 @@
     --alg-ring-border: #1c356d;
 
     width: 100%;
-    max-width: 332px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -209,7 +208,6 @@
   /* Mobile Compact Rectangular Layout (< 768px) */
   @media (max-width: 767px) {
     .alg-certin-widget {
-      max-width: 100%;
       gap: 10px;
     }
     .alg-certin-stage {
@@ -271,18 +269,12 @@
     }
   }
 
-@media (min-width: 781px) {
-  .algoritha-pill-hero .aph-hero {
-    grid-template-areas: "copy ." "certificate ." "feature services";
-    grid-template-rows: minmax(min-content, 1fr) auto auto;
-  }
-
-  .algoritha-pill-hero .aph-hero-aside {
-    position: relative;
-    grid-area: certificate;
-    inset: auto;
-    width: min(100%, 332px);
-    margin: 0;
+@media (min-width: 781px) and (min-height: 680px) and (max-aspect-ratio: 5/2) {
+  @supports (bottom: anchor(--aph-headline bottom)) {
+    .alg-certin-ticker {
+      position: absolute;
+      top: calc(100% + 14px);
+    }
   }
 }
 
