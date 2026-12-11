@@ -145,6 +145,15 @@
     letter-spacing: -0.01em;
   }
 
+  .alg-certin-subtext {
+    display: block;
+    margin-top: 4px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
 
   /* Detached Floating Ticker Capsule */
   .alg-certin-ticker {
@@ -252,6 +261,9 @@
     }
     .alg-certin-headline {
       font-size: 14px;
+    }
+    .alg-certin-subtext {
+      font-size: 12px;
     }
     .alg-certin-ticker {
       padding: 8px 4px;

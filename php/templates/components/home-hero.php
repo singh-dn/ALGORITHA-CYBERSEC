@@ -34,13 +34,14 @@
               </svg>
             </span>
             <a class="alg-certin-card" href="https://www.cert-in.org.in/s2cMainServlet?pageid=CERTEMPANEL" target="_blank" rel="noopener">
-              <span class="alg-certin-eyebrow">CERT-In Guidance</span>
+              <span class="alg-certin-eyebrow">Official Empanelment</span>
               <span class="alg-certin-logo-wrap">
                 <img class="alg-certin-logo-img" src="<?= e(asset('cert-in.png')) ?>" alt="CERT-In" width="507" height="124">
                 <span class="alg-certin-agency">Indian Computer Emergency Response Team</span>
               </span>
               <span class="alg-certin-copy">
-                <span class="alg-certin-headline">Official security audit guidance</span>
+                <span class="alg-certin-headline">CERT-In Empanelled Company</span>
+                <span class="alg-certin-subtext">Algoritha Security is officially empanelled with CERT-In</span>
               </span>
             </a>
           </div>
