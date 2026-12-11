@@ -45,13 +45,13 @@
               </span>
             </a>
           </div>
-          <button type="button" class="alg-certin-ticker" aria-label="Pause CERT-In guidance ticker" aria-pressed="false">
+          <button type="button" class="alg-certin-ticker" aria-label="Pause CERT-In empanelment ticker" aria-pressed="false">
             <span class="alg-certin-ticker-mask">
               <span class="alg-certin-ticker-track" aria-hidden="true">
                 <?php for ($copy = 0; $copy < 2; $copy++): ?>
                   <span class="alg-certin-ticker-item">
                     <span class="alg-certin-dot"></span>
-                    CERT-In • Information security audit guidance • Cybersecurity audit baseline requirements •
+                    CERT-In Empanelled Company • Ministry of Electronics &amp; Information Technology (MeitY), Government of India • Authorised Information Security Auditor •
                   </span>
                 <?php endfor; ?>
               </span>
