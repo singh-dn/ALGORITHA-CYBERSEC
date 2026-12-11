@@ -1,0 +1,370 @@
+.alg-certin-widget {
+    --alg-blue: #0177bf;
+    --alg-navy: #0b1938;
+    --alg-emerald: #10b981;
+    --alg-ring-border: #1c356d;
+
+    width: 100%;
+    max-width: 332px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    box-sizing: border-box;
+  }
+
+  .alg-certin-widget *,
+  .alg-certin-widget *::before,
+  .alg-certin-widget *::after {
+    box-sizing: border-box;
+  }
+
+  /* Laptop / Desktop Squarish Container */
+  .alg-certin-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(218px, 30svh, 298px);
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  @keyframes algCertinRipple {
+    0% { transform: scale(0.96); opacity: 0.58; }
+    100% { transform: scale(1.13); opacity: 0; }
+  }
+
+  .alg-certin-halo {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    border: 1px solid rgba(186, 230, 253, 0.55);
+    pointer-events: none;
+    animation: algCertinRipple 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes algTickPulse {
+    0%, 100% { box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35), 0 0 0 0 rgba(16, 185, 129, 0.45); }
+    50% { box-shadow: 0 8px 22px rgba(16, 185, 129, 0.45), 0 0 0 7px rgba(16, 185, 129, 0); }
+  }
+
+  .alg-certin-tick {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    z-index: 30;
+    width: 42px;
+    height: 42px;
+    border-radius: 16px;
+    background: var(--alg-emerald);
+    color: #ffffff;
+    border: 3px solid var(--alg-ring-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: algTickPulse 2.8s ease-out infinite;
+  }
+
+  .alg-certin-tick svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+  }
+
+  .alg-certin-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    border: 1px solid #ffffff;
+    box-shadow: 0 26px 65px rgba(4, 12, 32, 0.5);
+    padding: 24px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    color: var(--alg-navy);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .alg-certin-card:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+    box-shadow: 0 30px 72px rgba(4, 12, 32, 0.56);
+  }
+
+  .alg-certin-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--alg-blue);
+    line-height: 1.2;
+  }
+
+  .alg-certin-logo-wrap {
+    width: 100%;
+    margin: 14px 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .alg-certin-logo-img {
+    width: 100%;
+    max-width: 244px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+  }
+
+  .alg-certin-agency {
+    margin-top: 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+    color: #64748b;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+
+  .alg-certin-copy {
+    width: 100%;
+    padding-top: 13px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .alg-certin-headline {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--alg-navy);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+
+  /* Detached Floating Ticker Capsule */
+  .alg-certin-ticker {
+    display: block;
+    width: 100%;
+    border-radius: 9999px;
+    background: rgba(9, 21, 48, 0.86);
+    border: 1px solid rgba(125, 211, 252, 0.36);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 34px rgba(3, 10, 28, 0.44);
+    padding: 10px 4px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .alg-certin-ticker-mask {
+    display: block;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  @keyframes algMarqueeScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .alg-certin-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: algMarqueeScroll 19s linear infinite;
+  }
+
+  .alg-certin-ticker:hover .alg-certin-ticker-track,
+  .alg-certin-ticker:focus-visible .alg-certin-ticker-track,
+  .alg-certin-ticker.is-paused .alg-certin-ticker-track {
+    animation-play-state: paused;
+  }
+
+  .alg-certin-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #e0f2fe;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .alg-certin-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #34d399;
+    flex-shrink: 0;
+  }
+
+  /* Mobile Compact Rectangular Layout (< 768px) */
+  @media (max-width: 767px) {
+    .alg-certin-widget {
+      max-width: 100%;
+      gap: 10px;
+    }
+    .alg-certin-stage {
+      min-height: auto;
+    }
+    .alg-certin-halo {
+      border-radius: 22px;
+    }
+    .alg-certin-tick {
+      top: -10px;
+      right: -6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border-width: 2.5px;
+    }
+    .alg-certin-tick svg {
+      width: 17px;
+      height: 17px;
+    }
+    .alg-certin-card {
+      border-radius: 20px;
+      padding: 15px 18px 14px;
+      justify-content: center;
+    }
+    .alg-certin-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+    .alg-certin-logo-wrap {
+      margin: 8px 0 9px;
+    }
+    .alg-certin-logo-img {
+      max-width: 186px;
+    }
+    .alg-certin-agency {
+      margin-top: 4px;
+      font-size: 8.5px;
+    }
+    .alg-certin-copy {
+      padding-top: 9px;
+    }
+    .alg-certin-headline {
+      font-size: 14px;
+    }
+    .alg-certin-ticker {
+      padding: 8px 4px;
+    }
+    .alg-certin-ticker-item {
+      font-size: 10.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .alg-certin-halo,
+    .alg-certin-tick,
+    .alg-certin-ticker-track {
+      animation: none !important;
+    }
+  }
+
+@media (min-width: 781px) {
+  .algoritha-pill-hero .aph-hero {
+    grid-template-areas: "copy ." "certificate ." "feature services";
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
+  }
+
+  .algoritha-pill-hero .aph-hero-aside {
+    position: relative;
+    grid-area: certificate;
+    inset: auto;
+    width: min(100%, 332px);
+    margin: 0;
+  }
+}
+
+.aph-hero-aside .alg-certin-card { color: var(--alg-navy); }
+
+.alg-tab {
+  position: fixed;
+  right: 0;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  z-index: 9999;
+  display: inline-flex;
+  padding: 2px 0 2px 2px;
+  border-radius: 14px 0 0 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: -8px 10px 28px -6px #000a, -3px 0 20px -4px #0ea5e962;
+  transition: box-shadow .3s ease;
+}
+.alg-tab:hover { box-shadow: -10px 12px 32px -4px #000b, -4px 0 26px -2px #22d3ee8f; }
+.alg-tab:focus-visible {
+  outline: 2px solid #e0f2fe;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #1d4ed8;
+}
+.alg-tab-spin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  background: conic-gradient(#1d4ed8 0deg, #0ea5e9 90deg, #22d3ee 165deg, #e0f2fe 210deg, #2563eb 280deg, #1d4ed8 360deg);
+  transform: translate(-50%, -50%);
+  animation: algBorderSpin 3.6s linear infinite;
+  pointer-events: none;
+}
+.alg-tab-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 12px 0 0 12px;
+  background: #04070e;
+  color: #fff;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  transition: padding-right .3s cubic-bezier(.22, 1, .36, 1), background .25s ease;
+}
+.alg-tab:hover .alg-tab-inner { padding-right: 22px; background: #081020; }
+.alg-logo-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #38bdf847;
+  border-radius: 9px;
+  background: #000;
+}
+.alg-logo-tile svg { width: 20px; height: 20px; }
+.alg-tab-copy { display: flex; flex-direction: column; text-align: left; white-space: nowrap; }
+.alg-tab-title { font-size: 11px; font-weight: 800; letter-spacing: .09em; line-height: 1.25; }
+.alg-tab-sub { margin-top: 1px; color: #7dd3fc; font-size: 9px; font-weight: 600; letter-spacing: .11em; line-height: 1.25; }
+
+@keyframes algBorderSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes algStrokeTrace {
+  0%, 10%, 46%, 100% { stroke-dashoffset: 0; opacity: 1; }
+  22% { stroke-dashoffset: 120; opacity: .2; }
+}
+.alg-st1 path { stroke-dasharray: 120; animation: algStrokeTrace 4.4s cubic-bezier(.4, 0, .2, 1) infinite; }
+.alg-st1 .p-main { animation-delay: .14s; }
+.alg-st1 .p-sub { animation-delay: .28s; }
+.alg-st1 .p-dot { animation-delay: .42s; }
+
+@media (max-width: 768px) {
+  .alg-tab {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    transform: scale(.86);
+    transform-origin: center right;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alg-tab, .alg-tab-inner { transition: none; }
+  .alg-tab-spin, .alg-st1 path { animation: none; }
+}

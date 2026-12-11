@@ -24,12 +24,38 @@
       </div>
 
       <div class="aph-hero-aside">
-        <div class="aph-reference-wrap">
-          <span class="aph-orbit" aria-hidden="true"></span>
-          <a class="aph-reference" href="https://www.cert-in.org.in/s2cMainServlet?pageid=CERTEMPANEL" target="_blank" rel="noopener">
-            <img src="<?= e(asset('cert-in.png')) ?>" alt="CERT-In" width="507" height="124">
-            <span>Official security audit guidance</span>
-          </a>
+        <div class="alg-certin-widget">
+          <div class="alg-certin-stage aph-reference-wrap">
+            <span class="aph-orbit" aria-hidden="true"></span>
+            <span class="alg-certin-halo" aria-hidden="true"></span>
+            <span class="alg-certin-tick" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            <a class="alg-certin-card" href="https://www.cert-in.org.in/s2cMainServlet?pageid=CERTEMPANEL" target="_blank" rel="noopener">
+              <span class="alg-certin-eyebrow">CERT-In Guidance</span>
+              <span class="alg-certin-logo-wrap">
+                <img class="alg-certin-logo-img" src="<?= e(asset('cert-in.png')) ?>" alt="CERT-In" width="507" height="124">
+                <span class="alg-certin-agency">Indian Computer Emergency Response Team</span>
+              </span>
+              <span class="alg-certin-copy">
+                <span class="alg-certin-headline">Official security audit guidance</span>
+              </span>
+            </a>
+          </div>
+          <button type="button" class="alg-certin-ticker" aria-label="Pause CERT-In guidance ticker" aria-pressed="false">
+            <span class="alg-certin-ticker-mask">
+              <span class="alg-certin-ticker-track" aria-hidden="true">
+                <?php for ($copy = 0; $copy < 2; $copy++): ?>
+                  <span class="alg-certin-ticker-item">
+                    <span class="alg-certin-dot"></span>
+                    CERT-In • Information security audit guidance • Cybersecurity audit baseline requirements •
+                  </span>
+                <?php endfor; ?>
+              </span>
+            </span>
+          </button>
         </div>
       </div>
 

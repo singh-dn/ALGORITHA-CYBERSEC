@@ -31,7 +31,9 @@
             <link rel="stylesheet" href="/css/home-sections/sections.css?v=1.2.1">
         <script type="module" src="/js/home-sections/services/overview.js?v=1.2.1"></script>
         <script type="module" src="/js/home-sections/ai-discovery/globe.js?v=1.2.1"></script>
-                    <script type="module" src="/js/home-hero.js?v=1.2.1"></script>
+                    <link rel="stylesheet" href="/css/home-sections/hero-updates.css?v=1.2.1">
+        <script type="module" src="/js/home-sections/hero-updates.js?v=1.2.1"></script>
+        <script type="module" src="/js/home-hero.js?v=1.2.1"></script>
         <script type="module" src="/js/home-sections/domains/domains.js?v=1.2.1"></script>
         <script type="module" src="/js/home-sections/intro/ribbons.js?v=1.2.1"></script>
         <script type="module" src="/js/home-sections/services/carousel.js?v=1.2.1"></script>
@@ -155,12 +157,40 @@
       </div>
 
       <div class="aph-hero-aside">
-        <div class="aph-reference-wrap">
-          <span class="aph-orbit" aria-hidden="true"></span>
-          <a class="aph-reference" href="https://www.cert-in.org.in/s2cMainServlet?pageid=CERTEMPANEL" target="_blank" rel="noopener">
-            <img src="/assets/cert-in.png?v=87eeaac60467ac30" alt="CERT-In" width="507" height="124">
-            <span>Official security audit guidance</span>
-          </a>
+        <div class="alg-certin-widget">
+          <div class="alg-certin-stage aph-reference-wrap">
+            <span class="aph-orbit" aria-hidden="true"></span>
+            <span class="alg-certin-halo" aria-hidden="true"></span>
+            <span class="alg-certin-tick" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            <a class="alg-certin-card" href="https://www.cert-in.org.in/s2cMainServlet?pageid=CERTEMPANEL" target="_blank" rel="noopener">
+              <span class="alg-certin-eyebrow">CERT-In Guidance</span>
+              <span class="alg-certin-logo-wrap">
+                <img class="alg-certin-logo-img" src="/assets/cert-in.png?v=87eeaac60467ac30" alt="CERT-In" width="507" height="124">
+                <span class="alg-certin-agency">Indian Computer Emergency Response Team</span>
+              </span>
+              <span class="alg-certin-copy">
+                <span class="alg-certin-headline">Official security audit guidance</span>
+              </span>
+            </a>
+          </div>
+          <button type="button" class="alg-certin-ticker" aria-label="Pause CERT-In guidance ticker" aria-pressed="false">
+            <span class="alg-certin-ticker-mask">
+              <span class="alg-certin-ticker-track" aria-hidden="true">
+                                  <span class="alg-certin-ticker-item">
+                    <span class="alg-certin-dot"></span>
+                    CERT-In • Information security audit guidance • Cybersecurity audit baseline requirements •
+                  </span>
+                                  <span class="alg-certin-ticker-item">
+                    <span class="alg-certin-dot"></span>
+                    CERT-In • Information security audit guidance • Cybersecurity audit baseline requirements •
+                  </span>
+                              </span>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -771,6 +801,24 @@
   </div>
 </section>
 </div>
+
+<a class="alg-tab" href="#cybersecurity-enquiry" aria-label="Book an audit. Talk to our team.">
+  <span class="alg-tab-spin" aria-hidden="true"></span>
+  <span class="alg-tab-inner">
+    <span class="alg-logo-tile" aria-hidden="true">
+      <svg class="alg-st1" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="15.5" stroke-linecap="round">
+        <path class="p-chev" d="M16 16 L33 33 L16 50" stroke-linejoin="round"/>
+        <path class="p-main" d="M16 84 L84 16"/>
+        <path class="p-sub" d="M49 84 L84 49"/>
+        <path class="p-dot" d="M79 84 L84 79" stroke="#22d3ee"/>
+      </svg>
+    </span>
+    <span class="alg-tab-copy">
+      <span class="alg-tab-title">BOOK AN AUDIT</span>
+      <span class="alg-tab-sub">TALK TO OUR TEAM</span>
+    </span>
+  </span>
+</a>
     </main>
     <footer class="page-footer" id="footer">
   <div class="page-footer__wordmark" aria-hidden="true">Algoritha</div>
