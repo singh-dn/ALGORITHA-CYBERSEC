@@ -25,4 +25,17 @@ for (const button of filters) {
   });
 }
 
+const otherSection = document.getElementById('directory-other');
+const otherFilter = tools.querySelector('[data-directory-filter="other"]');
+
+for (const link of document.querySelectorAll('.site-nav-services-panel a[href="/our-services/#directory-other"]')) {
+  link.addEventListener('click', () => {
+    if (otherSection.hidden) otherFilter.click();
+
+    link.closest('.site-nav-services').open = false;
+    const drawer = link.closest('.site-nav-drawer');
+    if (drawer) drawer.open = false;
+  });
+}
+
 tools.hidden = false;

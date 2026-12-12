@@ -17,12 +17,15 @@ $groups = [
         </div>
     <?php endforeach; ?>
 
-    <?php if ($mobile): ?>
-        <a class="site-nav-service-index" href="/our-services/"<?= $path === '/our-services/' ? ' aria-current="page"' : '' ?>>Explore all services</a>
-    <?php else: ?>
-        <a class="site-nav-preview" href="/our-services/"<?= $path === '/our-services/' ? ' aria-current="page"' : '' ?>>
-            <img src="<?= e(asset('forensics-mobile.webp')) ?>" alt="" loading="lazy">
-            <span>Explore all services</span>
-        </a>
-    <?php endif; ?>
+    <div class="site-nav-service-actions">
+        <?php if ($mobile): ?>
+            <a class="site-nav-service-index" href="/our-services/"<?= $path === '/our-services/' ? ' aria-current="page"' : '' ?>>Explore all services</a>
+        <?php else: ?>
+            <a class="site-nav-preview" href="/our-services/"<?= $path === '/our-services/' ? ' aria-current="page"' : '' ?>>
+                <img src="<?= e(asset('forensics-mobile.webp')) ?>" alt="" loading="lazy">
+                <span>Explore all services</span>
+            </a>
+        <?php endif; ?>
+        <a class="site-nav-service-index" href="/our-services/#directory-other">Other Services</a>
+    </div>
 </div>
