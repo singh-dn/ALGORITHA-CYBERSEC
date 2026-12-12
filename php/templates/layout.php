@@ -55,7 +55,7 @@ $useBlueFooter = $home || $contact || $about || $servicePage || $servicesDirecto
         <script type="module" src="<?= e(asset('testimonials.js')) ?>"></script>
     <?php endif; ?>
     <?php if ($home): ?>
-        <link rel="stylesheet" href="<?= e(asset('home-sections/hero-updates.css')) ?>&amp;rev=3">
+        <link rel="stylesheet" href="<?= e(asset('home-sections/hero-updates.css')) ?>&amp;rev=4">
         <script type="module" src="<?= e(asset('home-sections/hero-updates.js')) ?>"></script>
         <script type="module" src="<?= e(asset('home-hero.js')) ?>"></script>
         <script type="module" src="<?= e(asset('home-sections/domains/domains.js')) ?>"></script>
