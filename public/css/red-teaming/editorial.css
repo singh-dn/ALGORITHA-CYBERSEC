@@ -67,11 +67,18 @@ body[data-service="cyber-crisis-drills-tabletop-exercises"] {
     --rt-hero-accent: #70410d;
 }
 
-body[data-service="data-privacy-security-advisory"] {
-    --rt-mesh-primary: #75c7bc;
-    --rt-mesh-secondary: #afe6ce;
-    --rt-mesh-glow: #f6fffb;
+body[data-service="dpdp-compliance-data-privacy-audits"] {
+    --rt-mesh-primary: #76c8bc;
+    --rt-mesh-secondary: #b6eadc;
+    --rt-mesh-glow: #f6fffe;
     --rt-hero-accent: #0f514d;
+}
+
+body[data-service="ai-governance-risk-assessment-audits"] {
+    --rt-mesh-primary: #aeb5dd;
+    --rt-mesh-secondary: #d7a7e1;
+    --rt-mesh-glow: #fcf6ff;
+    --rt-hero-accent: #472d6a;
 }
 
 body[data-service="digital-forensics-incident-response"] {

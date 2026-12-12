@@ -7,12 +7,13 @@ $filters = [
     'forensics-investigations' => 'Forensics & investigations',
 ];
 $groups = [
+    'dpdp-compliance-data-privacy-audits' => 'audit-advisory',
+    'ai-governance-risk-assessment-audits' => 'audit-advisory',
     'is-audit-regulatory-compliance' => 'audit-advisory',
     'vapt-red-teaming' => 'testing-readiness',
     'managed-soc-threat-intelligence' => 'monitoring-response',
     'digital-forensics-incident-response' => 'monitoring-response forensics-investigations',
     'cyber-crisis-drills-tabletop-exercises' => 'testing-readiness',
-    'data-privacy-security-advisory' => 'audit-advisory',
     'fraud-risk-management-investigations' => 'forensics-investigations',
     'digital-forensics-lab-setup' => 'forensics-investigations',
 ];

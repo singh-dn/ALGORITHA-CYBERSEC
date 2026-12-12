@@ -1,6 +1,6 @@
 <?php
 $groups = [
-    'Security and risk' => ['is-audit-regulatory-compliance', 'vapt-red-teaming', 'managed-soc-threat-intelligence', 'cyber-crisis-drills-tabletop-exercises', 'data-privacy-security-advisory'],
+    'Security and risk' => ['dpdp-compliance-data-privacy-audits', 'ai-governance-risk-assessment-audits', 'is-audit-regulatory-compliance', 'vapt-red-teaming', 'managed-soc-threat-intelligence', 'cyber-crisis-drills-tabletop-exercises'],
     'Forensics and investigations' => ['digital-forensics-incident-response', 'fraud-risk-management-investigations', 'digital-forensics-lab-setup'],
 ];
 ?>

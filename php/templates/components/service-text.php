@@ -58,6 +58,14 @@
                     <?php endforeach; ?>
                 </dl>
             <?php endif; ?>
+            <?php if (isset($content['referenceLinks'])): ?>
+                <p>Official references</p>
+                <ul>
+                    <?php foreach ($content['referenceLinks'] as $label => $url): ?>
+                        <li><a class="rt-editorial__link" href="<?= e($url) ?>"><?= e($label) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
         </section>
 
         <section id="how-it-works" aria-labelledby="rt-editorial-process">

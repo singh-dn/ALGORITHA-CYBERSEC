@@ -36,11 +36,12 @@ function handleEnquiry(string $method, array $config, array $services, array $pa
     startContactSession($config['secure']);
     $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
     $requested = $_GET['service'] ?? $slug;
+    $requested = is_string($requested) ? canonicalEnquiryService($requested, $pages) : '';
     $fields = [
         'name' => '',
         'email' => '',
         'organisation' => '',
-        'service' => is_string($requested) && isset($services[$requested]) ? $requested : '',
+        'service' => isset($services[$requested]) ? $requested : '',
         'message' => '',
         'domain' => '',
     ];
@@ -60,6 +61,7 @@ function handleEnquiry(string $method, array $config, array $services, array $pa
                 $value = $_POST[$field] ?? $fields[$field];
                 $fields[$field] = is_string($value) ? trim($value) : '';
             }
+            $fields['service'] = canonicalEnquiryService($fields['service'], $pages);
             if ($legacyPath === '/' && $fields['service'] === '') {
                 $fields['service'] = 'general';
             }
@@ -130,6 +132,13 @@ function handleEnquiry(string $method, array $config, array $services, array $pa
         'description' => 'Send an enquiry to Algoritha Security.',
     ];
     view('layout', compact('config', 'services', 'path', 'page', 'fields', 'errors', 'success', 'csrf') + ['indexable' => false]);
+}
+
+function canonicalEnquiryService(string $service, array $pages): string
+{
+    $page = $pages['/services/' . $service . '/'] ?? null;
+
+    return isset($page['canonicalPath']) ? $page['slug'] : $service;
 }
 
 function validateEnquiry(array $fields, array $services, bool $scopingForm): array

@@ -27,9 +27,9 @@
       <div class="opening__ribbon opening__ribbon--back">
         <div class="opening__ribbon-track">
           <div class="opening__ribbon-group">
+            <span>DPDP Compliance &amp; Data Privacy Audits</span>
             <span>IS Audit &amp; Compliance</span>
             <span>Managed SOC &amp; Threat Intelligence</span>
-            <span>Data Privacy &amp; Security Advisory</span>
             <span>Digital Forensics Lab Setup</span>
           </div>
         </div>
@@ -37,6 +37,7 @@
       <div class="opening__ribbon opening__ribbon--front">
         <div class="opening__ribbon-track">
           <div class="opening__ribbon-group">
+            <span>AI Governance, Risk Assessment &amp; Audits</span>
             <span>VAPT &amp; Red Teaming</span>
             <span>Digital Forensics &amp; Incident Response</span>
             <span>Cyber Crisis Drills &amp; Tabletop Exercises</span>

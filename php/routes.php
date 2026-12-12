@@ -11,7 +11,7 @@ $pages = [
     '/our-services/' => [
         'view' => 'services',
         'title' => 'Cybersecurity & Investigation Services',
-        'description' => 'Compare eight Algoritha Security services, including IS audits, VAPT, red teaming, managed SOC, digital forensics, privacy advisory and fraud investigation.',
+        'description' => 'Explore DPDP compliance audits, AI governance, IS audits, security testing, managed SOC, digital forensics and more from Algoritha Security.',
         'shareImage' => [
             'path' => 'home-sections/services/images/directory-hero.webp',
             'alt' => 'Analysts working in a digital forensics laboratory',
@@ -60,6 +60,7 @@ foreach ($services as $slug => $service) {
 }
 
 $serviceAliases = [
+    '/services/data-privacy-security-advisory/' => 'dpdp-compliance-data-privacy-audits',
     '/our-services/digital-forensics/' => 'digital-forensics-incident-response',
     '/our-services/red-teaming/' => 'vapt-red-teaming',
     '/our-services/threat-intelligence/' => 'managed-soc-threat-intelligence',

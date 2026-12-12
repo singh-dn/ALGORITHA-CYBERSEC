@@ -39,10 +39,13 @@ $reasons = [
         'icon' => 'M3 5h18v12H3zM12 17v4m-4 0h8M7 10h2m3 0h5m-10 3h6m3 0h1',
     ],
     [
-        'title' => 'Practical privacy support',
-        'detail' => 'Assess where your organisation stands on DPDP readiness and decide what to address first. Bring in virtual CISO or DPO support where your team needs it.',
-        'topics' => ['DPDP readiness', 'Virtual CISO', 'Virtual DPO'],
-        'links' => ['data-privacy-security-advisory' => 'Explore privacy advisory'],
+        'title' => 'Privacy and AI governance',
+        'detail' => 'Map personal data, assess DPDP readiness and plan privacy safeguards. Review how your organisation approves, validates and monitors AI systems.',
+        'topics' => ['DPDP readiness', 'Privacy audits', 'AI risk'],
+        'links' => [
+            'dpdp-compliance-data-privacy-audits' => 'Explore DPDP compliance',
+            'ai-governance-risk-assessment-audits' => 'Explore AI governance',
+        ],
         'icon' => 'M12 2 4 6v5c0 5 3 8 8 11 5-3 8-6 8-11V6l-8-4Zm-3 9 2 2 4-4',
     ],
     [

@@ -67,7 +67,7 @@ $useBlueFooter = $home || $contact || $about || $servicePage || $servicesDirecto
     <?php if ($servicePage): ?>
         <link rel="stylesheet" href="<?= e(asset('red-teaming/shared-sections.css')) ?>">
         <script src="<?= e(asset('red-teaming/assessment-brief.js')) ?>" defer></script>
-        <link rel="stylesheet" href="<?= e(asset('red-teaming/editorial.css')) ?>">
+        <link rel="stylesheet" href="<?= e(asset('red-teaming/editorial.css')) ?>&amp;rev=2">
         <script type="module" src="<?= e(asset('red-teaming/editorial-mesh.js')) ?>"></script>
     <?php endif; ?>
     <?php if ($servicesDirectory): ?>
