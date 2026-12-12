@@ -1,7 +1,7 @@
 <?php
 $navigation = [
     '/' => 'Home',
-    '/our-services/' => 'Services',
+    '/our-services/' => 'Our Services',
     '/about-us/' => 'About',
 ];
 $desktopNavigation = array_diff_key($navigation, ['/about-us/' => true]);

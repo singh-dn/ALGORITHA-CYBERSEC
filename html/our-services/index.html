@@ -25,11 +25,11 @@
                 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://algoritha.in/our-services/#webpage","url":"https://algoritha.in/our-services/","name":"Cybersecurity \u0026 Investigation Services | Algoritha Security","description":"Explore DPDP compliance audits, AI governance, IS audits, security testing, managed SOC, digital forensics and more from Algoritha Security.","inLanguage":"en-IN","isPartOf":{"@id":"https://algoritha.in/#website"}}]}</script>
         <link rel="icon" href="/assets/favicon.ico?v=8fd1c96c0192fe21">
     <link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/app.css?v=1.2.1">
+    <link rel="stylesheet" href="/css/app.css?v=1.2.1&amp;rev=2">
     <script src="/js/app.js?v=1.2.1" defer></script>
     <script type="module" src="/js/page-scroll.js?v=1.2.1"></script>
-                            <link rel="stylesheet" href="/css/services-directory.css?v=1.2.1">
-        <script type="module" src="/js/services-directory.js?v=1.2.1"></script>
+                            <link rel="stylesheet" href="/css/services-directory.css?v=1.2.1&amp;rev=2">
+        <script type="module" src="/js/services-directory.js?v=1.2.1&amp;rev=2"></script>
         <link rel="stylesheet" href="/css/page-footer.css?v=1.2.1">
     <script type="module" src="/js/footer-matrix.js?v=1.2.1"></script>
     </head>
@@ -43,11 +43,14 @@
             </a>
             <div class="site-nav-desktop">
                             <a class="site-nav-link" href="/">Home</a>
-                <details class="site-nav-services">
-            <summary class="site-nav-link" data-current>
-                Services                <span class="site-nav-chevron" aria-hidden="true"></span>
-            </summary>
-            <div class="site-nav-services-panel">
+                <div class="site-nav-service-entry">
+            <a class="site-nav-link" href="/our-services/" aria-current="page">Our Services</a>
+            <details class="site-nav-services">
+                <summary class="site-nav-link site-nav-services-toggle">
+                    <span class="sr-only">Browse services</span>
+                    <span class="site-nav-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="site-nav-services-panel">
             <div class="site-nav-group">
             <p>Security and risk</p>
             <ul>
@@ -73,7 +76,8 @@
             <span>Explore all services</span>
         </a>
     </div>
-        </details>
+            </details>
+        </div>
                 </div>
         </div>
 
@@ -88,11 +92,14 @@
             </summary>
             <div class="site-nav-mobile">
                             <a class="site-nav-link" href="/">Home</a>
-                <details class="site-nav-services">
-            <summary class="site-nav-link" data-current>
-                Services                <span class="site-nav-chevron" aria-hidden="true"></span>
-            </summary>
-            <div class="site-nav-services-panel">
+                <div class="site-nav-service-entry">
+            <a class="site-nav-link" href="/our-services/" aria-current="page">Our Services</a>
+            <details class="site-nav-services">
+                <summary class="site-nav-link site-nav-services-toggle">
+                    <span class="sr-only">Browse services</span>
+                    <span class="site-nav-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="site-nav-services-panel">
             <div class="site-nav-group">
             <p>Security and risk</p>
             <ul>
@@ -115,7 +122,8 @@
 
             <a class="site-nav-service-index" href="/our-services/" aria-current="page">Explore all services</a>
     </div>
-        </details>
+            </details>
+        </div>
                 <a class="site-nav-link" href="/about-us/">About</a>
                     <a class="site-nav-contact" href="/contact-us/">Contact us</a>
             </div>
@@ -147,15 +155,16 @@
         </header>
         <div class="directory-tools" data-directory-tools hidden>
             <div class="directory-filters" role="group" aria-label="Filter by service area">
-                                    <button type="button" data-directory-filter="all" aria-pressed="true" aria-controls="directory-results">All services</button>
-                                    <button type="button" data-directory-filter="audit-advisory" aria-pressed="false" aria-controls="directory-results">Audit &amp; advisory</button>
-                                    <button type="button" data-directory-filter="testing-readiness" aria-pressed="false" aria-controls="directory-results">Testing &amp; readiness</button>
-                                    <button type="button" data-directory-filter="monitoring-response" aria-pressed="false" aria-controls="directory-results">Monitoring &amp; response</button>
-                                    <button type="button" data-directory-filter="forensics-investigations" aria-pressed="false" aria-controls="directory-results">Forensics &amp; investigations</button>
+                                    <button type="button" data-directory-filter="all" aria-pressed="true" aria-controls="directory-results directory-other">All services</button>
+                                    <button type="button" data-directory-filter="audit-advisory" aria-pressed="false" aria-controls="directory-results directory-other">Audit &amp; advisory</button>
+                                    <button type="button" data-directory-filter="testing-readiness" aria-pressed="false" aria-controls="directory-results directory-other">Testing &amp; readiness</button>
+                                    <button type="button" data-directory-filter="monitoring-response" aria-pressed="false" aria-controls="directory-results directory-other">Monitoring &amp; response</button>
+                                    <button type="button" data-directory-filter="forensics-investigations" aria-pressed="false" aria-controls="directory-results directory-other">Forensics &amp; investigations</button>
+                                    <button type="button" data-directory-filter="other" aria-pressed="false" aria-controls="directory-results directory-other">Other</button>
                             </div>
-            <p class="directory-count" data-directory-count role="status">9 services</p>
+            <p class="directory-count" data-directory-count role="status">24 services</p>
         </div>
-        <ul class="directory-grid" id="directory-results" role="list">
+        <ul class="directory-grid" id="directory-results" data-directory-collection role="list">
                     <li data-directory-card="audit-advisory">
             <a class="directory-card" href="/services/dpdp-compliance-data-privacy-audits/" aria-labelledby="directory-title-dpdp-compliance-data-privacy-audits">
                 <div class="directory-card__media">
@@ -265,6 +274,146 @@
             </a>
         </li>
     </ul>
+        <section class="directory-other" id="directory-other" data-directory-collection aria-labelledby="directory-other-title">
+            <h3 id="directory-other-title">Other services</h3>
+            <ul class="directory-grid" role="list">
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Surveillance Technology</h4>
+                                <p>Assess and address unauthorised surveillance with technical surveillance countermeasures (TSCM) and bug sweeps.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Threat Intelligence</h4>
+                                <p>Gather open-source and dark web intelligence to identify threats relevant to your organisation.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Cybersecurity</h4>
+                                <p>Protect your organisation with round-the-clock threat monitoring and security measures tailored to your environment.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Banking Fraud Investigation</h4>
+                                <p>Examine suspected banking fraud through transaction reviews and analysis of financial and digital evidence.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Insurance Fraud Investigation</h4>
+                                <p>Review suspected insurance fraud for businesses, law firms and public agencies.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Forensic Due Diligence</h4>
+                                <p>Identify, collect and analyse digital records to support due diligence and document material findings.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Litigation Support</h4>
+                                <p>Organise and analyse evidence to help legal teams prepare and manage cases.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Background Screening</h4>
+                                <p>Verify claims and review relevant records about individuals and organisations within the agreed scope.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Asset Tracing</h4>
+                                <p>Trace assets and financial flows to support investigations and recovery efforts.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Forensic Audit</h4>
+                                <p>Examine financial records for irregularities and document the evidence behind your findings.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Internal Investigation</h4>
+                                <p>Investigate suspected misconduct or fraud by reviewing records, transactions and digital evidence.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Brand Protection &amp; IPR</h4>
+                                <p>Identify suspected misuse of your brand and gather evidence to support intellectual property protection.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>GRC &amp; eDiscovery</h4>
+                                <p>Support governance, risk and compliance work and identify, preserve and review electronically stored information.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Anti-Money Laundering &amp; Counter-Terrorism Financing</h4>
+                                <p>Examine suspicious financial activity, trace the movement of funds and document links between transactions.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                                    <li data-directory-card="other">
+                        <a class="directory-card" href="/contact-us/#enquiry">
+                            <div class="directory-card__body">
+                                <h4>Digital Forensics Services</h4>
+                                <p>Collect, preserve and analyse digital evidence to establish what happened and trace signs of compromise.</p>
+                                <span class="directory-card__link">Contact us</span>
+                            </div>
+                        </a>
+                    </li>
+                            </ul>
+        </section>
     </div>
 </section>
 <section class="directory-contact" aria-labelledby="directory-contact-title">

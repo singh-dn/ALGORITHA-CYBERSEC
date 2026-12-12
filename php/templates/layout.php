@@ -42,7 +42,7 @@ $useBlueFooter = $home || $contact || $about || $servicePage || $servicesDirecto
     <?php endif; ?>
     <link rel="icon" href="<?= e(asset('favicon.ico')) ?>">
     <link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="<?= e(asset('app.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('app.css')) ?>&amp;rev=2">
     <script src="<?= e(asset('app.js')) ?>" defer></script>
     <script type="module" src="<?= e(asset('page-scroll.js')) ?>"></script>
     <?php if ($home || $about): ?>
@@ -71,8 +71,8 @@ $useBlueFooter = $home || $contact || $about || $servicePage || $servicesDirecto
         <script type="module" src="<?= e(asset('red-teaming/editorial-mesh.js')) ?>"></script>
     <?php endif; ?>
     <?php if ($servicesDirectory): ?>
-        <link rel="stylesheet" href="<?= e(asset('services-directory.css')) ?>">
-        <script type="module" src="<?= e(asset('services-directory.js')) ?>"></script>
+        <link rel="stylesheet" href="<?= e(asset('services-directory.css')) ?>&amp;rev=2">
+        <script type="module" src="<?= e(asset('services-directory.js')) ?>&amp;rev=2"></script>
     <?php endif; ?>
     <link rel="stylesheet" href="<?= e(asset('page-footer.css')) ?>">
     <script type="module" src="<?= e(asset('footer-matrix.js')) ?>"></script>

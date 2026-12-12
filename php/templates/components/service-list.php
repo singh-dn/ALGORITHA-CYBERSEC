@@ -1,4 +1,4 @@
-<ul class="directory-grid" id="directory-results" role="list">
+<ul class="directory-grid" id="directory-results" data-directory-collection role="list">
     <?php foreach ($items as $slug => $service): ?>
         <?php $cardTitle = 'directory-title-' . $slug; ?>
         <li data-directory-card="<?= e($groups[$slug] ?? '') ?>">

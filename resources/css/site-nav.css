@@ -184,6 +184,30 @@
     border-radius: .65rem;
 }
 
+.site-nav-service-entry {
+    display: grid;
+}
+
+.site-nav-service-entry > :is(a, details) {
+    grid-area: 1 / 1;
+}
+
+.site-nav-service-entry > a {
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    margin-inline-end: 2.75rem;
+    white-space: nowrap;
+}
+
+.site-nav .site-nav-services-toggle {
+    justify-content: center;
+    width: 2.75rem;
+    margin-inline-start: auto;
+    padding-inline: 0;
+    cursor: pointer;
+}
+
 .site-nav-mobile .site-nav-contact {
     margin-top: .5rem;
 }

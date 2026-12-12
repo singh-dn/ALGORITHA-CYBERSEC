@@ -206,6 +206,29 @@
     list-style: none;
 }
 
+.directory-grid[hidden] {
+    display: none;
+}
+
+.directory-other {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid #dce6f3;
+}
+
+#directory-results[hidden] + .directory-other {
+    margin-top: 0;
+    padding-top: 1.6rem;
+    border-top: 0;
+}
+
+.directory-other h3 {
+    font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+    font-weight: 775;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+}
+
 .directory-card {
     display: flex;
     min-height: 100%;
@@ -249,7 +272,7 @@
     padding: clamp(1.15rem, 2vw, 1.55rem);
 }
 
-.directory-card__body h3 {
+.directory-card__body :is(h3, h4) {
     margin: 0;
     font-size: clamp(1.16rem, 1.6vw, 1.48rem);
     font-weight: 780;
