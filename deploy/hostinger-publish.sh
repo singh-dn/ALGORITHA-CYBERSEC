@@ -63,37 +63,6 @@ else
     "$php_bin" "$release/bin/preflight.php"
 fi
 
-# The private login state lives across releases. Initialise only on first install.
-admin="$release/algoritha-admin"
-admin_public="$public/algoritha-admin"
-admin_state="$state/enquiries-admin"
-if [[ -d "$admin" ]]; then
-    for file in "$admin"/*.php; do "$php_bin" -l "$file" >/dev/null; done
-    if [[ -d "$admin_public" && ! -f "$admin_public/index.php" ]]; then
-        [[ -z "$(find "$admin_public" -mindepth 1 -print -quit)" ]] || fail 'Existing admin directory needs review.'
-    elif [[ -f "$admin_public/index.php" ]]; then
-        cmp -s "$admin/entry.php" "$admin_public/index.php" || fail 'Existing admin installation needs review.'
-    fi
-    if [[ ! -e "$admin_state" ]]; then
-        install -d -m 700 "$scratch/admin-state"
-        install -m 600 /dev/null "$scratch/admin-state/pending"
-        mv -T -- "$scratch/admin-state" "$admin_state"
-    fi
-    [[ -d "$admin_state" && ! -L "$admin_state" && ( -f "$admin_state/access.php" || -f "$admin_state/pending" ) ]] ||
-        fail 'Check private admin sign-in configuration.'
-    mkdir -p -- "$admin_public"
-    for file in admin.css admin.js signin.js; do
-        install -m 644 "$admin/$file" "$scratch/asset"
-        mv -fT -- "$scratch/asset" "$admin_public/$file"
-    done
-    for file in algoritha.png manrope-latin.woff2; do
-        install -m 644 "$release/public/assets/$file" "$scratch/asset"
-        mv -fT -- "$scratch/asset" "$admin_public/$file"
-    done
-    install -m 644 "$admin/entry.php" "$scratch/admin-entry.php"
-    mv -fT -- "$scratch/admin-entry.php" "$admin_public/index.php"
-fi
-
 # Publish each file atomically. The old release remains available for rollback.
 find "$release/public/assets" "$release/public/css" "$release/public/js" -type f -print0 >"$scratch/assets"
 while IFS= read -r -d '' asset; do

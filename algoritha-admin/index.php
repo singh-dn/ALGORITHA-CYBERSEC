@@ -11,7 +11,7 @@ if (!$secure && !in_array($_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1'], true)) 
     http_response_code(403);
     exit('Use HTTPS to open this page.');
 }
-$path = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';
+$path = '/algoritha-admin/';
 session_name('AlgorithaEnquiries');
 session_set_cookie_params(['path'=>$path,'httponly'=>true,'secure'=>$secure,'samesite'=>'Strict']);
 ini_set('session.use_strict_mode','1');

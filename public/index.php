@@ -3,6 +3,11 @@
 declare(strict_types=1);
 
 ini_set('display_errors', '0');
+if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/algoritha-admin/')) {
+    require dirname(__DIR__) . '/algoritha-admin/entry.php';
+    return;
+}
+
 require dirname(__DIR__) . '/php/View.php';
 require dirname(__DIR__) . '/php/Seo.php';
 
