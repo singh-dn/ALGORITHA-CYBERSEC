@@ -7,28 +7,20 @@ function runSite(): void
     $root = dirname(__DIR__);
     $config = require $root . '/config/app.php';
     $services = require $root . '/content/services.php';
+    $pages = require __DIR__ . '/routes.php';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     [$requestedPath, $query] = array_pad(explode('?', $_SERVER['REQUEST_URI'] ?? '/', 2), 2, '');
     $path = cleanPagePath($requestedPath);
-
-    header('Cache-Control: no-store');
-    if ($config['secure'] && $config['production']) {
-        header('Strict-Transport-Security: max-age=31536000');
-    }
-
-    if ($path === '/admin/') {
-        require __DIR__ . '/Dashboard.php';
-        handleDashboard($config, $services, $method, $requestedPath);
-        return;
-    }
-
-    $pages = require __DIR__ . '/routes.php';
     $page = $pages[$path] ?? null;
     $enquiryEndpoint = $path === '/enquiry/';
     $hasEnquiry = $page !== null && pageHasEnquiry($path, $page);
     $indexable = $config['indexable'] && $page !== null && ($page['indexable'] ?? true);
     $allowed = $enquiryEndpoint || $hasEnquiry ? ['GET', 'HEAD', 'POST'] : ['GET', 'HEAD'];
 
+    header('Cache-Control: no-store');
+    if ($config['secure'] && $config['production']) {
+        header('Strict-Transport-Security: max-age=31536000');
+    }
     if (!$indexable) {
         header('X-Robots-Tag: noindex, nofollow');
     }

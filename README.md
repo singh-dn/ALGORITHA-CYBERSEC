@@ -85,28 +85,6 @@ Site settings can be set in `config/local.php` or through environment variables.
 
 The same table setting is used by the migration command and every enquiry form. For an existing installation with saved enquiries, keep its current table name and run the migration to add the domain and source-page fields.
 
-## Private enquiries dashboard
-
-The dashboard at `/admin/` reads the existing enquiry table. It provides enquiry counts, daily activity, a service breakdown, search, service and date filters, and individual enquiry details. The dashboard uses read-only database transactions and requires no schema changes.
-
-Set two values in the private `config/local.php` file. On Hostinger, edit `algoritha-deploy/local.php`, outside `public_html`. The dashboard returns a 404 until both values are set to valid credentials.
-
-```php
-'DASHBOARD_USERNAME' => 'your-chosen-username',
-'DASHBOARD_PASSWORD_HASH' => 'paste-the-generated-hash-here',
-```
-
-Generate the hash in Bash using the PHP 8.4 CLI. Use a unique password and keep it in your password manager.
-
-```bash
-read -r -s -p 'Dashboard password: ' algoritha_dashboard_password
-printf '\n'
-printf '%s' "$algoritha_dashboard_password" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT), PHP_EOL;'
-unset algoritha_dashboard_password
-```
-
-Keep the hash in the private configuration or server environment. Leave the public website credentials and database settings in place. PHP needs write access to its session storage and a private directory for sign-in limits. The default directory is `dashboard-state` next to the private `local.php`. Set `DASHBOARD_STATE_DIR` to an absolute path outside the web document root if you need a different location. Production sign-in requires HTTPS. Replacing the hash invalidates existing dashboard sessions.
-
 ## Deploy to PHP hosting
 
 Use the [deployment guide](deploy/README.md) for server setup, the SQL template, preflight checks, and the option to keep earlier forms available during the cutover. The shared `/enquiry/` endpoint issues session tokens separately, so the HTML files can be cached.

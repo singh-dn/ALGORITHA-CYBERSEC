@@ -1,6 +1,5 @@
 /config/local.php
 /config/database.local.php
-/config/dashboard-state/
 /public/config/
 /node_modules/
 /dist/

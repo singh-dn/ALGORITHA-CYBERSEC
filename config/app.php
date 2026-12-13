@@ -104,11 +104,6 @@ return [
     'email' => 'triveni@algoritha.in',
     'phone' => '+91 96961 00100',
     'phone_link' => '+919696100100',
-    'dashboard' => [
-        'username' => trim((string) $value('DASHBOARD_USERNAME', '')),
-        'password_hash' => (string) $value('DASHBOARD_PASSWORD_HASH', ''),
-        'state_dir' => (string) $value('DASHBOARD_STATE_DIR', $localConfigDir . '/dashboard-state'),
-    ],
     'database' => [
         'host' => (string) $databaseSetting('DB_HOST', '127.0.0.1'),
         'port' => (int) $databaseSetting('DB_PORT', 3306),
