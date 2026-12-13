@@ -11,6 +11,10 @@ if (!$secure && !in_array($_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1'], true)) 
     http_response_code(403);
     exit('Use HTTPS to open this page.');
 }
+if (($resource ?? '')==='sheets-sync') {
+    require __DIR__.'/sheets.php';
+    sheetEndpoint(false, is_string($_POST['action'] ?? null) ? $_POST['action'] : '');
+}
 $path = '/algoritha-admin/';
 session_name('AlgorithaEnquiries');
 session_set_cookie_params(['path'=>$path,'httponly'=>true,'secure'=>$secure,'samesite'=>'Strict']);
@@ -130,6 +134,12 @@ if ($action === 'login') {
     $saveAttempts($recent);
     usleep(650000);
 }
+if (in_array($action,['sheets-status','sheets-setup','sheets-stop'],true)) {
+    if (!$loggedIn) stopRequest(401,'Sign in again to continue.');
+    session_write_close();
+    require __DIR__.'/sheets.php';
+    sheetEndpoint(true,$action);
+}
 if (in_array($action,['list','export'],true)) {
     if (!$loggedIn) stopRequest(401,'Sign in again to continue.');
     $_SESSION['seen'] = time();
@@ -152,12 +162,13 @@ session_write_close();
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf" content="<?= $csrf ?>">
 <title><?= $loggedIn ? 'Enquiries' : 'Sign in' ?> | Algoritha Admin</title>
-<link rel="stylesheet" href="admin.css?v=2.0.0">
+<link rel="stylesheet" href="admin.css?v=2.1.0">
 </head>
 <body>
 <?php if ($loggedIn): ?>
 <?php require __DIR__.'/panel.php'; ?>
-<script defer src="admin.js?v=2.0.0"></script>
+<script defer src="admin.js?v=2.1.0"></script>
+<script defer src="sheets.js?v=2.1.0"></script>
 <?php else: ?>
 <?php require __DIR__.'/signin.php'; ?>
 <script src="signin.js?v=2.0.0" defer></script>

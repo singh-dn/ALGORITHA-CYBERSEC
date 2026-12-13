@@ -208,3 +208,20 @@ dd{font-weight:650}
  #signIn .primary,.restricted{margin-top:25px}#signIn label,#signIn label:first-of-type{margin-top:21px}
 }
 @media(max-width:370px){.intro .logo{width:122px}.back{top:31px;font-size:11px}.restricted{font-size:11px}.lock{height:36px}.entry h1{font-size:24px}}
+#googleSheets{background:white;border:1px solid #d9e1eb;border-radius:10px;height:43px;padding:0 13px;box-shadow:var(--shadow);font-size:13px;gap:6px}
+#googleSheets svg{width:21px;height:21px}
+#googleSheets:hover{background:#f1fff7;border-color:#8acdad}
+.sheetBody{padding:24px;overflow:auto;color:#415670;line-height:1.6}
+#sheetState{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 15px}
+.sheetBody label{display:block;margin:22px 0 7px;font-weight:750;color:var(--ink)}
+.sheetBody label span,.sheetBody .fine{font-size:13px;color:var(--muted);font-weight:500}
+.sheetBody p{margin:13px 0}
+.sheetBody input,.sheetBody textarea{width:100%;display:block;border-radius:10px;border:1px solid #d6dfed;padding:12px;font:inherit}
+.sheetBody textarea{background:#f5f8ff;font:12px monospace;height:96px;resize:vertical;white-space:pre}
+.sheetBody .primary{width:100%;margin:14px 0 20px}
+.sheetBody ol{padding-left:20px}.sheetBody li{margin:12px 0}
+.sheetBody li a{display:inline;color:var(--blue);text-decoration:underline}
+.sheetButtons{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+#stopSheet{color:#ae3040}
+@media(max-width:740px){#googleSheets{height:39px;width:39px;padding:0}#googleSheets span{display:none}}
+@media(max-width:520px){.heading{flex-wrap:wrap;gap:13px}.heading .actions{margin-left:auto}}

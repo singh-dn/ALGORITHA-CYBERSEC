@@ -9,6 +9,7 @@ $assets = [
     'manrope-latin.woff2'=>['font/woff2',dirname(__DIR__).'/public/assets/manrope-latin.woff2'],
     'admin.css'=>['text/css',__DIR__.'/admin.css'],
     'signin.js'=>['application/javascript',__DIR__.'/signin.js'],
+    'sheets.js'=>['application/javascript',__DIR__.'/sheets.js'],
     'admin.js'=>['application/javascript',__DIR__.'/admin.js'],
 ];
 header('X-Content-Type-Options: nosniff');
@@ -20,7 +21,7 @@ if (isset($assets[$resource])) {
     readfile($asset);
     exit;
 }
-if ($resource!=='' && $resource!=='index.php') {
+if (!in_array($resource,['','index.php','sheets-sync'],true)) {
     http_response_code(404);
     exit;
 }
