@@ -13,12 +13,12 @@
 
       <div class="opening__collage" aria-hidden="true">
         <div class="opening__photos">
-          <img src="<?= e(asset('home-sections/intro/it-control-review.webp')) ?>" alt="" width="640" height="640" decoding="async" loading="lazy">
-          <img src="<?= e(asset('home-sections/intro/digital-evidence-analysis.webp')) ?>" alt="" width="640" height="640" decoding="async" loading="lazy">
+          <img src="<?= e(asset('home-sections/intro/05-monitoring-room.webp')) ?>" alt="" width="2000" height="1333" decoding="async" loading="lazy">
+          <img src="<?= e(asset('home-sections/intro/07-data-centre.webp')) ?>" alt="" width="2000" height="1125" decoding="async" loading="lazy">
         </div>
         <div class="opening__photos">
-          <img src="<?= e(asset('home-sections/intro/managed-soc-monitoring.webp')) ?>" alt="" width="640" height="640" decoding="async" loading="lazy">
-          <img src="<?= e(asset('home-sections/intro/cyber-crisis-exercise.webp')) ?>" alt="" width="640" height="640" decoding="async" loading="lazy">
+          <img src="<?= e(asset('home-sections/intro/06-iot-hardware.webp')) ?>" alt="" width="2000" height="1125" decoding="async" loading="lazy">
+          <img src="<?= e(asset('home-sections/intro/01-night-workstation.webp')) ?>" alt="" width="2000" height="1500" decoding="async" loading="lazy">
         </div>
       </div>
     </div>
