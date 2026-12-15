@@ -55,7 +55,7 @@
       <div class="carousel__track" id="service-cards" role="group" aria-label="Service cards" tabindex="0">
         <?php foreach ($services as $slug => $service): ?>
           <article class="offering-card" id="service-<?= e($slug) ?>" aria-labelledby="service-<?= e($slug) ?>-title">
-            <img src="<?= e(asset('home-sections/services/images/' . $slug . '.webp')) ?>" alt="" draggable="false" width="1440" height="810" loading="lazy" decoding="async">
+            <img src="<?= e(asset('home-sections/services/banners/' . $slug . '.webp')) ?>" alt="" draggable="false" width="2048" height="1088" loading="lazy" decoding="async">
             <div class="offering-card__copy">
               <h3 id="service-<?= e($slug) ?>-title"><?= e($service['title']) ?></h3>
               <p><?= e($service['description']) ?></p>

@@ -5,7 +5,7 @@ $redTeaming = $slug === 'vapt-red-teaming';
 $content = ($service['editorial'] ?? []) + (require dirname(__DIR__, 3) . '/content/service-editorial-defaults.php');
 $formCopy = $content['formCopy'] ?? null;
 $consultationHref = '#enquiry';
-$heroPhoto = $page['shareImage'] ?? null;
+$heroPhoto = $service['heroPhoto'] ?? null;
 ?>
 
 <div class="rt-editorial">
@@ -31,7 +31,7 @@ $heroPhoto = $page['shareImage'] ?? null;
 
             <div class="rt-editorial__sidebar">
                 <?php if ($heroPhoto): ?>
-                    <img class="rt-editorial__hero-photo" src="<?= e(asset($heroPhoto['path'])) ?>" alt="<?= e($heroPhoto['alt']) ?>" width="<?= e($heroPhoto['width']) ?>" height="<?= e($heroPhoto['height']) ?>" decoding="async">
+                    <img class="rt-editorial__hero-photo" src="<?= e(asset('home-sections/services/heroes/' . $slug . '.webp')) ?>" alt="<?= e($heroPhoto['alt']) ?>" width="<?= e($heroPhoto['width']) ?>" height="<?= e($heroPhoto['height']) ?>" decoding="async">
                 <?php endif; ?>
                 <div class="rt-editorial__focus">
                     <h2 class="rt-editorial__label"><?= e($content['focusHeading']) ?></h2>

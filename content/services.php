@@ -7,6 +7,7 @@ return [
         'browserTitle' => 'DPDP Compliance & Privacy Audits | Algoritha Security',
         'seoDescription' => 'Prepare for India’s DPDP Act 2023 and Rules 2025 with privacy audits, gap assessments, data mapping, consent reviews and a clear remediation plan.',
         'shareImageAlt' => 'Privacy audit team reviewing a data flow diagram',
+        'heroPhoto' => ['alt' => 'Combination padlock resting on a computer keyboard', 'width' => 2048, 'height' => 1365],
         'description' => 'Prepare for India’s DPDP Act, 2023 and DPDP Rules, 2025. Map how you use personal data, assess gaps and put practical privacy safeguards in place.',
         'capabilities' => [
             'DPDP readiness and gap assessment' => 'Identify the obligations relevant to your organisation, its role and the provisions in force. Compare existing controls with requirements and record the evidence for each gap.',
@@ -82,6 +83,7 @@ return [
         'browserTitle' => 'AI Governance, Risk & Audits | Algoritha Security',
         'seoDescription' => 'Assess AI governance, model risk, fairness, security and privacy. Get evidence-backed findings mapped to NIST AI RMF and relevant RBI and CERT-In guidance.',
         'shareImageAlt' => 'Analyst reviewing a system from a workstation',
+        'heroPhoto' => ['alt' => 'AI assistant open on a smartphone in front of a monitor', 'width' => 2048, 'height' => 1365],
         'description' => 'Assess the risks of building, buying and using AI. Review governance, validate model behaviour and test security, privacy and fairness controls.',
         'capabilities' => [
             'AI governance and accountability' => 'Build a use-case inventory and define ownership, risk tiers, approval gates, human oversight and escalation across the AI lifecycle.',
@@ -158,6 +160,7 @@ return [
         'browserTitle' => 'IS Audit & Regulatory Compliance | Algoritha Security',
         'seoDescription' => 'Assess critical IT controls with Algoritha Security’s information systems audits. Get findings tied to audit evidence and a plan to address control gaps.',
         'shareImageAlt' => 'Auditors reviewing IT control records in a meeting room',
+        'heroPhoto' => ['alt' => 'Two colleagues reviewing documents at a desk', 'width' => 2048, 'height' => 1152],
         'description' => 'Find out whether critical IT controls work in practice. Get evidence-backed findings and a remediation plan for your audit and compliance priorities.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Information Systems Audit Practice',
@@ -242,6 +245,7 @@ return [
         'browserTitle' => 'VAPT & Red Teaming | Algoritha Security',
         'seoDescription' => 'Scope vulnerability assessment, penetration testing and red teaming for applications, APIs, networks and cloud systems with Algoritha Security.',
         'shareImageAlt' => 'Security engineer assessing a system at a testing workstation',
+        'heroPhoto' => ['alt' => 'Analyst reviewing code on a laptop', 'width' => 2048, 'height' => 1365],
         'description' => 'Find vulnerabilities in applications, APIs, networks and cloud environments. Test how your security team detects and responds to realistic threats.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Offensive Security Practice',
@@ -327,6 +331,7 @@ return [
         'browserTitle' => 'Managed SOC & Threat Intelligence | Algoritha Security',
         'seoDescription' => 'Algoritha Security’s managed SOC analysts monitor security events, investigate alerts and track external threats to your organisation and brand.',
         'shareImageAlt' => 'Analysts monitoring security events in a security operations centre',
+        'heroPhoto' => ['alt' => 'Multi-monitor workstation displaying software logs and code', 'width' => 2048, 'height' => 1365],
         'description' => 'Get analysts to monitor security events, investigate suspicious activity and track external threats relevant to your organisation and brand.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Security Operations Practice',
@@ -412,6 +417,7 @@ return [
         'browserTitle' => 'Digital Forensics & Incident Response | Algoritha Security',
         'seoDescription' => 'Get digital forensics and incident response (DFIR) support from Algoritha Security to contain incidents, preserve evidence and guide recovery.',
         'shareImageAlt' => 'Forensic examiner documenting a digital evidence drive',
+        'heroPhoto' => ['alt' => 'Technician examining an opened smartphone under a work lamp', 'width' => 2048, 'height' => 1365],
         'description' => 'Contain cyber incidents, preserve digital evidence and establish what happened. Get forensic findings that inform recovery and follow-up decisions.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Incident Response and Forensics Practice',
@@ -497,6 +503,7 @@ return [
         'browserTitle' => 'Cyber Crisis Drills & Tabletop Exercises | Algoritha',
         'seoDescription' => 'Run a cyber crisis drill with Algoritha Security. Rehearse how your team escalates alerts, makes decisions, communicates and restores services.',
         'shareImageAlt' => 'An incident response team taking part in a tabletop exercise',
+        'heroPhoto' => ['alt' => 'Team discussing a scenario around a conference table', 'width' => 2048, 'height' => 1365],
         'description' => 'Rehearse the decisions and handoffs your teams will face during a cyber crisis, from the first alert to service recovery.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Cyber Resilience Practice',
@@ -582,6 +589,7 @@ return [
         'browserTitle' => 'Fraud Risk Management & Investigations | Algoritha',
         'seoDescription' => 'Review fraud exposure and investigate suspected cases with Algoritha Security. Use financial records and digital evidence to assess findings and next steps.',
         'shareImageAlt' => 'Fraud investigator comparing printed records with digital evidence',
+        'heroPhoto' => ['alt' => 'Analyst checking figures against financial charts and handwritten records', 'width' => 2048, 'height' => 1151],
         'description' => 'Identify where fraud can occur, assess whether controls work and investigate suspected cases using financial records and digital evidence.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Fraud Risk and Investigations Practice',
@@ -667,6 +675,7 @@ return [
         'browserTitle' => 'Digital Forensics Lab Setup | Algoritha Security',
         'seoDescription' => 'Design and equip a digital forensics lab with Algoritha Security. Plan workstations, evidence handling and examiner training around your casework.',
         'shareImageAlt' => 'Digital forensics lab with examination workstations and equipment racks',
+        'heroPhoto' => ['alt' => 'Lab technicians working at computer workstations', 'width' => 2048, 'height' => 1365],
         'description' => 'Design and equip a forensic lab around your casework, evidence-handling requirements and the skills your examiners need.',
         'editorial' => [
             'eyebrow' => 'Algoritha Security / Forensic Technology Practice',
