@@ -13,9 +13,9 @@
 <meta property="og:url" content="<?= e($config['url'] . $path) ?>">
 <meta property="og:image" content="<?= e($config['url'] . asset('security-profile/banner.png')) ?>">
 <link rel="icon" href="<?= e(asset('algoritha-favicon.ico')) ?>">
-<link rel="stylesheet" href="<?= e(asset('security-profile.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('security-profile.css')) ?>&amp;rev=2">
 <link rel="stylesheet" href="<?= e(asset('page-footer.css')) ?>">
-<script defer src="<?= e(asset('security-profile.js')) ?>"></script>
+<script defer src="<?= e(asset('security-profile.js')) ?>&amp;rev=2"></script>
 <script type="module" src="<?= e(asset('footer-matrix.js')) ?>"></script>
 <script type="module" src="<?= e(asset($preview ? 'contact-preview.js' : 'enquiry.js')) ?>"></script>
 </head>
@@ -41,17 +41,8 @@
   </section>
   <section id="platforms" class="section platforms" aria-labelledby="product-title">
     <div class="wrap">
-      <div class="row">
-        <div>
-          <h2 id="product-title">Our Product <span>Platforms</span></h2>
-          <p class="tagline">AI-Powered. Integrated. India-Ready.</p>
-        </div>
-        <div class="slide-controls controls">
-          <button class="expand" aria-expanded="false" aria-controls="product-list">View all 9</button>
-          <button class="round prev" aria-label="Previous platforms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-          <button class="round next" aria-label="Next platforms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </div>
+      <h2 id="product-title">Our Product <span>Platforms</span></h2>
+      <p class="tagline">AI-Powered. Integrated. India-Ready.</p>
       <ul id="product-list" class="product-list" aria-label="Platforms">
           <li class="product">
             <img src="<?= e(asset('security-profile/product-1.png')) ?>" alt="">
@@ -99,8 +90,6 @@
             <p>Cyber Training &amp; Capacity Building</p>
           </li>
       </ul>
-      <div class="pagination controls"></div>
-      <p class="visually-hidden" aria-live="polite" id="visible-products"></p>
     </div>
   </section>
   <section class="section company wrap" id="company">
