@@ -11,7 +11,14 @@
 <meta property="og:description" content="<?= e($page['description']) ?>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?= e($config['url'] . $path) ?>">
-<meta property="og:image" content="<?= e($config['url'] . asset('security-profile/banner.png')) ?>">
+<meta property="og:image" content="<?= e($config['url'] . asset('security-profile/algoritha-share.png')) ?>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="672">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="Algoritha logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="<?= e($config['url'] . asset('security-profile/algoritha-share.png')) ?>">
+<meta name="twitter:image:alt" content="Algoritha logo">
 <link rel="icon" href="<?= e(asset('algoritha-favicon.ico')) ?>">
 <link rel="stylesheet" href="<?= e(asset('security-profile.css')) ?>&amp;rev=3">
 <link rel="stylesheet" href="<?= e(asset('page-footer.css')) ?>">
