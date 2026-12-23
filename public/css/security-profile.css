@@ -24,8 +24,14 @@ html{scroll-behavior:smooth}
 .mast{min-height:clamp(80px,6.5vw,100px);gap:20px}
 .mast>img{width:clamp(192px,16.4vw,253px)}
 .credentials{gap:26px;font-size:14px;font-weight:700;letter-spacing:-.015em}
-.credentials span{gap:9px;color:#344663}
-.credentials span svg{color:#155ad8;fill:#edf6ff;width:23px;height:23px}
+.credentials span{
+ gap:10px;padding:9px 17px 9px 13px;border-radius:12px;
+ color:var(--ink);font-size:clamp(17px,1.45vw,22px);font-weight:700;line-height:1.25;
+ background:linear-gradient(105deg,#ffedac,#ffda5f);border:1px solid #efbe38;
+ box-shadow:0 3px 10px #ad770014;justify-content:center;text-align:center
+}
+.credentials span svg{width:1.48em;height:1.48em;fill:var(--blue);color:var(--blue)}
+.credentials span svg path:last-child{fill:none;stroke:white;stroke-width:2.6}
 .touch{gap:12px;padding:11px 20px;border-radius:9px;background:var(--ink);color:white}
 .touch svg{transform:rotate(-45deg);width:18px}
 .touch:hover{background:var(--blue)}
@@ -126,11 +132,11 @@ html{scroll-behavior:smooth}
 }
 @media (max-width:740px){
  .profile .section{padding-block:46px}
- .mast{min-height:80px;position:relative}
- .mast>img{margin-bottom:17px}
+ .mast{display:grid;grid-template-columns:1fr auto;gap:12px;padding-block:14px}
  .mast>img{width:167px}
- .credentials span{display:flex;position:absolute;left:2px;bottom:13px;font-size:10.5px;gap:4px}
- .credentials span svg{width:13px;height:13px}
+ .credentials{display:contents}
+ .credentials span{grid-column:1/-1;grid-row:2;font-size:clamp(15px,4.25vw,18px);padding:9px 8px;gap:8px}
+ .touch{grid-column:2;grid-row:1}
  .hero .wrap{padding:37px 0 0}
  .hero{display:flex;flex-direction:column-reverse;background:linear-gradient(180deg,#eff7ff,#f7fbff 61%,#e3f3ff)}
  .eyebrow{font-size:11px;letter-spacing:.115em;gap:10px}

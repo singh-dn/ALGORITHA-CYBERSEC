@@ -13,7 +13,7 @@
 <meta property="og:url" content="<?= e($config['url'] . $path) ?>">
 <meta property="og:image" content="<?= e($config['url'] . asset('security-profile/banner.png')) ?>">
 <link rel="icon" href="<?= e(asset('algoritha-favicon.ico')) ?>">
-<link rel="stylesheet" href="<?= e(asset('security-profile.css')) ?>&amp;rev=2">
+<link rel="stylesheet" href="<?= e(asset('security-profile.css')) ?>&amp;rev=3">
 <link rel="stylesheet" href="<?= e(asset('page-footer.css')) ?>">
 <script defer src="<?= e(asset('security-profile.js')) ?>&amp;rev=2"></script>
 <script type="module" src="<?= e(asset('footer-matrix.js')) ?>"></script>
