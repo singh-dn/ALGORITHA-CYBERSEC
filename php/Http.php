@@ -92,7 +92,8 @@ function runSite(): void
 
 function pageHasEnquiry(string $path, array $page): bool
 {
-    return $path === '/' || $path === '/contact-us/' || $page['view'] === 'service';
+    return $path === '/' || $path === '/contact-us/' || $page['view'] === 'service'
+        || ($page['hasEnquiry'] ?? false);
 }
 
 function cleanPagePath(string $path): string

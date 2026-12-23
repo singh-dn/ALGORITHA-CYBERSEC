@@ -35,6 +35,14 @@ $pages = [
         'title' => 'Contact Us',
         'description' => 'Contact Algoritha Security to scope a security audit, VAPT, managed SOC, digital forensics or fraud investigation. Share your enquiry with our team.',
     ],
+    '/algoritha-security-profile/' => [
+        'view' => 'security-profile',
+        'title' => 'Algoritha Security Profile',
+        'browserTitle' => 'Algoritha | CERT-In Empanelled Cybersecurity Company Overview',
+        'description' => 'Explore a comprehensive overview of Algoritha Security, a CERT-In empanelled organisation offering cybersecurity, audit, digital forensics and compliance services.',
+        'indexable' => false,
+        'hasEnquiry' => true,
+    ],
     '/privacy/' => [
         'view' => 'privacy',
         'title' => 'Enquiry Privacy Notice',

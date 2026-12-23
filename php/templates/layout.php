@@ -1,4 +1,9 @@
 <?php
+if ($page['view'] === 'security-profile') {
+    view('pages/security-profile', $data);
+    return;
+}
+
 $seo = $seo ?? pageMetadata($config, $page, $path);
 $socialImage = $seo['image'];
 $home = $page['view'] === 'home';
