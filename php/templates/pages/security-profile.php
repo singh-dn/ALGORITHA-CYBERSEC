@@ -13,8 +13,8 @@
 <meta property="og:url" content="<?= e($config['url'] . $path) ?>">
 <meta property="og:image" content="<?= e($config['url'] . asset('security-profile/algoritha-auditor.jpg')) ?>">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1672">
-<meta property="og:image:height" content="941">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Algoritha | CERT-In Empanelled Cybersecurity Auditor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="<?= e($config['url'] . asset('security-profile/algoritha-auditor.jpg')) ?>">
